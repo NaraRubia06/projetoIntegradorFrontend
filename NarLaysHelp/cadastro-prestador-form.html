@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NarLays Help - Dados Prestador</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body class="cadastro-page provider-form">
+
+    <header class="header-simple">
+        <div class="container">
+            <a href="index.html" class="logo-simple">
+                <i class="fas fa-check-circle"></i> NarLays Help.
+            </a>
+        </div>
+    </header>
+
+    <main class="cadastro-form-main">
+        <div class="container">
+
+            <form id="form-cadastro-prestador">
+
+                <div class="form-grid-container">
+                    <div class="form-card-group">
+                        <h3>Dados Pessoais:</h3>
+                        <div class="form-grid-2-cols">
+                            <div class="form-group"><label for="nome-prestador">Nome Completo: *</label><input type="text" id="nome-prestador" name="nome" required></div>
+                            <div class="form-group"><label for="nascimento-prestador">Data de Nascimento: *</label><input type="date" id="nascimento-prestador" name="nascimento" required></div>
+                            <div class="form-group"><label for="cpf-prestador">CPF: *</label><input type="text" id="cpf-prestador" name="cpf" required></div>
+                            <div class="form-group"><label for="cnpj-prestador">CNPJ: </label><input type="text" id="cnpj-prestador" name="cnpj"></div>
+                            <div class="form-group"><label for="telefone-prestador">Telefone (celular): *</label><input type="text" id="telefone-prestador" name="telefone" required></div>
+                            <div class="form-group"><label for="email-prestador">E-mail: *</label><input type="email" id="email-prestador" name="email" required></div>
+                            <div class="form-group"><label for="senha-prestador">Senha: *</label><input type="password" id="senha-prestador" name="senha" required></div>
+                        </div>
+                    </div>
+                    <div class="form-card-group">
+                        <h3>Dados de Localização:</h3>
+                        <div class="form-grid-2-cols">
+                            <div class="form-group"><label for="cep-prestador">CEP: *</label><input type="text" id="cep-prestador" name="cep" required></div>
+                            <div class="form-group"></div>
+                            <div class="form-group"><label for="endereco-prestador">Endereço (Rua): *</label><input type="text" id="endereco-prestador" name="endereco" required></div>
+                            <div class="form-group"><label for="numero-prestador">Número: *</label><input type="text" id="numero-prestador" name="numero" required></div>
+                            <div class="form-group"><label for="complemento-prestador">Complemento:</label><input type="text" id="complemento-prestador" name="complemento"></div>
+                            <div class="form-group"><label for="bairro-prestador">Bairro: *</label><input type="text" id="bairro-prestador" name="bairro" required></div>
+                            <div class="form-group"><label for="cidade-prestador">Cidade: *</label><input type="text" id="cidade-prestador" name="cidade" required></div>
+                            <div class="form-group"><label for="estado-prestador">Estado: *</label><input type="text" id="estado-prestador" name="estado" required></div>
+                        </div>
+                    </div>
+                </div>
+
+                <br> <br>
+
+                <hr class="form-divider">
+                
+   
+                <!-- ======= CARD DE SERVIÇOS (AGORA COM CLASSE ESPECÍFICA) ======= -->
+ <fieldset class="form-card service-selection-fieldset">
+    <h3>Serviços Oferecidos:</h3>
+    <Br>
+  <label for="services">Selecione os Serviços que Você Oferece: *</label>
+
+  <div class="service-selection-layout">
+    <div id="category-list-column" class="category-list-column">
+      <ul id="category-buttons-list">
+        <li>Carregando categorias...</li>
+      </ul>
+    </div>
+
+    <div id="subcategory-checkbox-column" class="subcategory-checkbox-column">
+      <h4 id="subcategory-checkbox-title">Selecione uma categoria à esquerda</h4>
+      <div id="services-checkbox-container" class="services-checkbox-container"></div>
+      <div id="services-error-message" class="error-message"></div>
+    </div>
+  </div>
+</fieldset>
+                <!-- ======= FIM CARD DE SERVIÇOS ======= -->
+
+                <br> <br>
+                <div class="form-grid-container">
+                    <div class="form-card-group">
+                        <h3>Disponibilidade:</h3>
+                        <div class="form-group"><label for="dias">Dias da semana disponíveis:</label><input type="text" id="dias" name="dias"></div>
+                        <div class="form-group"><label for="horarios">Horários de trabalho:</label><input type="text" id="horarios" name="horarios"></div>
+                        <div class="form-group"><label for="tempo-resposta">Tempo de resposta para orçamentos:</label><input type="text" id="tempo-resposta" name="tempo-resposta"></div>
+                    </div>
+                
+                    <div class="form-card-group">
+                        <h3>Dados Profissionais Adicionais:</h3>
+                         <div class="form-group"><label for="experiencia">Tempo de experiência:</label><input type="text" id="experiencia" name="experiencia"></div>
+                         <div class="form-group"><label for="atuacao">Áreas de atuação (bairros...):</label><input type="text" id="atuacao" name="atuacao"></div>
+                         <div class="form-group"><label for="descricao">Descrição dos serviços oferecidos:</label><textarea id="descricao" name="descricao" rows="4"></textarea></div>
+                    </div>
+                </div>
+
+                <br> <br>
+
+                <hr class="form-divider">
+                <div class="form-grid-container">
+                    <div class="form-card-group">
+                        <h3>Dados Bancários: <i class="fas fa-info-circle form-title-icon" title="Seus dados bancários são usados para receber pagamentos."></i></h3>
+                        <div class="form-grid-2-cols">
+                            <div class="form-group"><label for="titular-nome">Nome do titular da conta:</label><input type="text" id="titular-nome" name="titular-nome"></div>
+                            <div class="form-group"><label for="titular-doc">CPF/CNPJ do titular:</label><input type="text" id="titular-doc" name="titular-doc"></div>
+                            <div class="form-group"><label for="banco">Banco:</label><input type="text" id="banco" name="banco"></div>
+                            <div class="form-group"><label for="agencia">Agência:</label><input type="text" id="agencia" name="agencia"></div>
+                            <div class="form-group"><label for="conta">Conta corrente:</label><input type="text" id="conta" name="conta"></div>
+                            
+                            <div class="form-group"><label for="tipo-conta">Tipo de conta:</label>
+                            <select id="tipo-conta" name="tipo-conta">
+                                <option value="">Selecione...</option>
+                                    <option value="CONTA_CORRENTE">Conta Corrente</option> <option value="CONTA_POUPANCA">Conta Poupança</option> </select>
+                            </div>
+                            
+                            <div class="form-group"><label for="chave-pix">Chave Pix:</label><input type="text" id="chave-pix" name="chave-pix"></div>
+                        </div>
+                    </div>
+                    <div class="form-card-group">
+                        <h3>Documentação:  <i class="fas fa-info-circle form-title-icon" title="Esses documentos validam sua identidade e qualificações."></i></h3>
+                        <div class="form-group form-group-upload"><label>Foto de perfil:</label><div class="upload-icons"><i class="fas fa-image"></i><i class="fas fa-camera"></i></div></div>
+                        <div class="form-group form-group-upload"><label>Documento de identificação (frente e verso):</label><div class="upload-icons"><i class="fas fa-image"></i><i class="fas fa-camera"></i></div></div>
+                        <div class="form-group form-group-upload"><label>Comprovante de endereço:</label><div class="upload-icons"><i class="fas fa-image"></i><i class="fas fa-camera"></i></div></div>
+                        <div class="form-group form-group-upload"><label>Certificações (opcional):</label><div class="upload-icons"><i class="fas fa-image"></i><i class="fas fa-camera"></i></div></div>
+                        <div class="form-group form-group-upload"><label>Portfólio/fotos de trabalhos anteriores:</label><div class="upload-icons"><i class="fas fa-image"></i><i class="fas fa-camera"></i></div></div>
+                    </div>
+                </div>
+
+                <div id="error-message-prestador" style="color: red; text-align: center; margin-top: 20px; font-weight: bold;"></div>
+
+                <div class="form-action-buttons">
+                    <a href="cadastro-cancelar-confirmacao-prestador.html" class="btn-form-action btn-cancel">Cancelar Cadastro!</a>
+                    <button type="submit" class="btn-form-action btn-submit">Concluir Cadastro!</button>
+                </div>
+
+            </form>
+        </div>
+    </main>
+
+    <script src="https://unpkg.com/imask"></script>
+    <script src="masks.js"></script>
+    <script src="cadastro-prestador.js"></script>
+</body>
+</html>

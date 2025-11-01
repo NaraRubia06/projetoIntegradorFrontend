@@ -1,0 +1,3405 @@
+/* --- CONFIGURAÇÕES GLOBAIS E VARIÁVEIS --- */
+:root {
+    /* Cores do Figma */
+    --primary-color: #60a0a2; /* O verde-azulado principal */
+    --dark-color: #5f6f7b;    /* O cinza-azulado escuro (do botão "Buscar") */
+    --light-grey: #f4f6f8;   /* Cor de fundo principal (fora dos blocos) */
+    --text-dark: #333;
+    --text-light: #fefefe;
+    --white: #ffffff;
+    --star-color: #fdd835;    /* Amarelo das estrelas */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--light-grey);
+    color: var(--text-dark);
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+h1, h2, h3, h4 {
+    color: var(--dark-color);
+}
+
+h2 {
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+li {
+    list-style: none;
+}
+
+/* --- 1. HEADER (Navbar) --- */
+header {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    padding: 15px 0;
+    border-bottom: 3px solid #4a7c7d; /* Linha inferior mais escura */
+}
+
+/* rolar ate quem somos de forma suave */
+html {
+    scroll-behavior: smooth;
+}
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar-logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-light);
+}
+
+.navbar-menu {
+    display: flex;
+    align-items: center;
+}
+
+.nav-item {
+    margin-left: 25px;
+}
+
+.nav-link {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-light);
+    padding: 5px;
+    transition: opacity 0.3s;
+}
+
+.nav-link:hover {
+    opacity: 0.8;
+}
+
+.nav-link i {
+    font-size: 0.8rem;
+    margin-left: 4px;
+}
+
+/* --- 1.1 Dropdown Menu (Serviços) --- */
+.dropdown {
+    position: relative;
+}
+
+/* Mude o seletor para aplicar o mesmo estilo (caixa branca) para ambos */
+.dropdown-menu, .submenu-menu {
+    display: none; /* Escondido por padrão */
+    position: absolute;
+    top: 120%; /* Abaixo do link "Serviços" */
+    left: -15px;
+    background-color: var(--white);
+    color: var(--dark-color);
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    width: 240px;
+    padding: 10px;
+    z-index: 10;
+}
+.dropdown-menu li {
+    padding: 10px 15px;
+    border-radius: 5px;
+    transition: background-color 0.2s;
+}
+
+.dropdown-menu li a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--dark-color);
+    font-weight: 500;
+}
+
+.dropdown-menu li:hover {
+    background-color: var(--light-grey);
+}
+
+/* Mostra o dropdown no Hover  */
+.dropdown:hover .dropdown-menu {
+    display: block;
+}
+
+
+/* --- 2. HERO (Principal) --- */
+.hero {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    text-align: center;
+    padding: 200px 0;
+}
+
+.hero h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin-bottom: 25px;
+    color: var(--text-light);
+}
+
+.hero-button {
+    background-color: var(--dark-color);
+    color: var(--text-light);
+    font-size: 1.1rem;
+    font-weight: 500;
+    border: none;
+    padding: 14px 50px;
+    border-radius: 50px; /* Arredondado */
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.hero-button:hover {
+    background-color: #4a5a6a;
+    transform: translateY(-2px);
+}
+
+/* --- 3. CATEGORIAS --- */
+.categories {
+    padding: 50px 0;
+}
+
+.categories .container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 colunas */
+    gap: 25px;
+}
+
+.category-card {
+    background-color: var(--white);
+    border-radius: 15px;
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.category-icon {
+    font-size: 3rem;
+    /* Cada ícone tem uma cor */
+    color: var(--primary-color); 
+    margin-bottom: 15px;
+}
+
+.category-card h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+/* --- 4. PROFISSIONAIS EM DESTAQUE --- */
+.featured-pros {
+    padding: 30px 0;
+}
+
+.pros-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.pro-card {
+    background-color: var(--white);
+    border: 1px solid #e0e0e0;
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.pro-avatar {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background-color: #e0e0e0; /* Placeholder da imagem */
+    margin: 0 auto 15px auto;
+    border: 3px solid var(--light-grey);
+}
+
+.pro-card h4 {
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+}
+
+.pro-card p {
+    color: #777;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+}
+
+.pro-price {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--dark-color);
+    display: block;
+    margin-bottom: 10px;
+}
+
+.pro-rating .fa-star {
+    color: var(--star-color);
+}
+
+/* --- 5 & 6. ATUALIZAÇÕES DO CARROSSEL --- */
+
+/* O .slider-wrapper nos permite posicionar 
+  as setas em relação ao container do slider 
+*/
+.slider-wrapper {
+    position: relative;
+}
+
+/* O container do slider agora terá scroll suave 
+  e não terá mais a barra de rolagem visível 
+*/
+.slider-container {
+    display: flex;
+    gap: 25px;
+    overflow-x: auto;  /* Permite rolar */
+    padding-bottom: 15px;
+    
+    scroll-behavior: smooth; /* A MÁGICA ACONTECE AQUI! */
+
+    /* Esconde a barra de scroll */
+    scrollbar-width: none; /* Firefox */
+}
+.slider-container::-webkit-scrollbar {
+    display: none; /* Chrome/Safari */
+}
+
+/* Estilo das Setas */
+.slider-arrow {
+    display: block; /* Tira o 'display: none' que colocamos antes */
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%); /* Centraliza verticalmente */
+    
+    background-color: var(--white);
+    border: none;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: var(--dark-color);
+    z-index: 5;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.slider-arrow:hover {
+    background-color: #f1f1f1;
+    transform: translateY(-50%) scale(1.05);
+}
+
+/* Posição específica das setas (esquerda/direita) */
+#testimonials-prev, #tips-prev {
+    left: -20px; /* Joga para fora do container */
+}
+
+#testimonials-next, #tips-next {
+    right: -20px; /* Joga para fora do container */
+}
+
+/*
+  Ajuste para telas menores (opcional, mas recomendado)
+  Em telas de celular, as setas ficam ruins para fora.
+*/
+@media (max-width: 768px) {
+    #testimonials-prev, #tips-prev {
+        left: 5px;
+    }
+    #testimonials-next, #tips-next {
+        right: 5px;
+    }
+}
+
+.testimonial-card, .tip-card {
+    background-color: var(--white);
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    /* Define um tamanho mínimo para os cards no slider */
+    min-width: 400px; 
+}
+
+/* Estilos específicos dos Depoimentos */
+.testimonial-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.testimonial-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: #e0e0e0;
+    margin-right: 15px;
+}
+
+.testimonial-card p {
+    font-style: italic;
+    color: #555;
+    margin-bottom: 10px;
+}
+
+.testimonial-card span {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #777;
+}
+
+/* Estilos específicos das Dicas */
+.tip-card {
+    text-align: center;
+    padding: 40px 25px;
+}
+
+.tip-icon {
+    font-size: 3rem;
+    color: var(--star-color); /* Amarelo da lâmpada */
+    margin-bottom: 20px;
+}
+
+.tip-card h3 {
+    font-size: 1.3rem;
+}
+
+/* --- 7. SOBRE NÓS --- */
+.about-us {
+    padding: 50px 0;
+    background-color: var(--white); /* Fundo branco nessa seção */
+}
+
+.about-us .container {
+    max-width: 800px; /* Texto mais centralizado e legível */
+    text-align: center;
+}
+
+.about-logo {
+    width: 60px; /* Placeholder pro seu logo */
+    height: 60px;
+    margin-bottom: 15px;
+    opacity: 0.5; /* Remover qdo tiver o logo real */
+}
+
+.about-us p {
+    font-size: 1rem;
+    line-height: 1.6;
+    text-align: left;
+    margin-bottom: 15px;
+}
+
+/* --- 8. FOOTER (Rodapé) --- */
+footer {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    padding: 50px 0;
+}
+
+footer .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.footer-contact h3 {
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--text-light);
+    margin-bottom: 20px;
+    max-width: 400px;
+}
+
+.footer-contact ul li {
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+}
+
+.footer-contact ul li i {
+    font-size: 1rem;
+    margin-right: 12px;
+    width: 20px; /* Alinha os textos */
+}
+
+.footer-social a {
+    color: var(--text-light);
+    font-size: 1.6rem;
+    margin-left: 20px;
+    transition: opacity 0.3s;
+}
+
+.footer-social a:hover {
+    opacity: 0.8;
+}
+/* --- 1.2 Estilos do Sub-menu (Nível 2) --- */
+
+/* Esta é a âncora para o sub-menu */
+.dropdown-submenu {
+    position: relative;
+}
+
+/* Regras de posicionamento ESPECÍFICAS para o sub-menu */
+.submenu-menu {
+    top: -10px;  /* Alinha o topo do sub-menu com o topo do menu-pai (ajustado pelo padding) */
+    left: 100%; /* Coloca ele 100% à direita do item-pai */
+    margin-left: 5px; /* Um pequeno espaço entre os menus */
+    width: 260px; /* Um pouco mais largo para o header */
+}
+
+/* O gatilho! Mostra o sub-menu quando passamos o mouse no item-pai */
+.dropdown-submenu:hover > .submenu-menu {
+    display: block;
+}
+
+/* Estiliza o cabeçalho do sub-menu (ex: "Serviços Domésticos") */
+.submenu-header {
+    display: flex;
+    align-items: center;
+    padding: 10px 15px;
+    border-bottom: 1px solid var(--light-grey);
+    margin-bottom: 5px;
+    /* Remove o padding lateral do pai para o header se alinhar */
+    margin-left: -10px;
+    margin-right: -10px;
+    margin-top: -10px;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+}
+
+.submenu-header i {
+    font-size: 1.1rem;
+    color: var(--primary-color);
+    margin-right: 10px;
+}
+
+.submenu-header h4 {
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+/* Garante que o seletor de link do menu principal (com a seta) 
+  não afete os links do sub-menu 
+*/
+.dropdown-menu > li > a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--dark-color);
+    font-weight: 500;
+}
+
+/* Links normais dentro do sub-menu (sem flexbox) */
+.submenu-menu li a {
+    color: var(--dark-color);
+    font-weight: 500;
+}
+
+
+
+/* --- ESTILOS DA PÁGINA DE CADASTRO-SELEÇÃO --- */
+
+/* Esta classe no <body> muda o fundo da página 
+  e a cor do texto padrão para branco 
+*/
+body.cadastro-page {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+}
+
+/* Um header mais simples, sem o menu, 
+  apenas com o logo clicável 
+*/
+.header-simple {
+    padding: 25px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.logo-simple {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-light);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+}
+
+.logo-simple i {
+    margin-right: 10px;
+    font-size: 1.6rem;
+}
+
+/* Container principal que centraliza o card 
+  na vertical e horizontal 
+*/
+.cadastro-main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    /* Calcula a altura mínima para ser 100% da tela 
+      MENOS a altura do footer (aprox 220px) e header (aprox 80px)
+    */
+    min-height: calc(100vh - 300px);
+    padding: 60px 0;
+}
+
+/* O card branco central */
+.selection-card {
+    position: relative; /* Essencial para os ícones decorativos */
+    background-color: var(--white);
+    color: var(--text-dark); /* Texto dentro do card é escuro */
+    border-radius: 20px;
+    padding: 50px 70px;
+    text-align: center;
+    max-width: 750px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    overflow: hidden; /* Garante que os ícones não vazem do card */
+}
+
+.selection-card h1 {
+    font-size: 2.1rem;
+    margin-bottom: 15px;
+}
+
+.selection-card p {
+    font-size: 1.1rem;
+    color: #555;
+    margin-bottom: 40px;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Container para os dois botões */
+.button-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap; /* Para telas menores */
+}
+
+/* Estilo dos botões de seleção */
+.btn-selecao {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    font-size: 1.15rem;
+    font-weight: 700;
+    text-decoration: none;
+    padding: 16px 35px;
+    border-radius: 50px;
+    border: 2px solid var(--primary-color);
+    transition: all 0.3s ease;
+}
+
+.btn-selecao:hover {
+    background-color: #4a7c7d; /* Tom mais escuro */
+    border-color: #4a7c7d;
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* --- Ícones Decorativos (usando ::before para não poluir o HTML) --- */
+.decorative-leaf {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    font-size: 3.5rem;
+    color: #66bb6a; /* Um verde-folha */
+    opacity: 0.9;
+    transform: rotate(15deg);
+}
+
+.decorative-hammer {
+    position: absolute;
+    bottom: -10px;
+    left: 40px;
+    font-size: 3rem;
+    color: var(--dark-color);
+    opacity: 0.2;
+    transform: rotate(-25deg);
+}
+
+.decorative-wrench {
+    position: absolute;
+    bottom: -15px;
+    left: 80px;
+    font-size: 3rem;
+    color: var(--dark-color);
+    opacity: 0.2;
+    transform: rotate(20deg);
+}
+
+/*
+  Como a página de cadastro tem o mesmo fundo do footer,
+  vamos adicionar uma borda para separá-los.
+*/
+.cadastro-page footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+
+
+/* --- ESTILOS DA PÁGINA CADASTRO-CLIENTE --- */
+
+/* Container principal que centraliza e divide em colunas.
+  Usamos o 'display: flex' do .cadastro-main que já existe,
+  mas criamos um novo 'cadastro-main-columns' para
+  controlar o alinhamento.
+*/
+.cadastro-main-columns {
+    display: flex;
+    align-items: center; /* Centraliza verticalmente */
+    min-height: calc(100vh - 300px); /* Mesma lógica da tela anterior */
+    padding: 60px 0;
+}
+
+/* O .container dentro dele será flex para criar as colunas */
+.cadastro-main-columns .container {
+    display: flex;
+    align-items: center; /* Alinha as colunas verticalmente */
+    gap: 40px;
+}
+
+/* --- Coluna da Esquerda (Info) --- */
+.cadastro-info-column {
+    flex: 1; /* Ocupa 50% do espaço */
+    color: var(--text-light);
+    padding-right: 30px;
+}
+
+.cadastro-info-column h1 {
+    font-size: 2.5rem;
+    color: var(--text-light);
+    line-height: 1.3;
+    margin-bottom: 20px;
+}
+
+.cadastro-info-column p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+    margin-bottom: 40px;
+}
+
+.decorative-cards {
+    display: flex;
+    gap: 20px;
+}
+
+.decorative-card {
+    background: rgba(255, 255, 255, 0.1); /* Fundo branco transparente */
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    padding: 20px;
+    text-align: center;
+    width: 110px;
+    transition: background 0.3s;
+}
+
+.decorative-card:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.decorative-card i {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.decorative-card span {
+    font-weight: 500;
+}
+
+/* --- Coluna da Direita (Formulário) --- */
+.cadastro-form-column {
+    flex: 1; /* Ocupa 50% do espaço */
+}
+
+.form-card {
+    background-color: var(--white);
+    color: var(--text-dark);
+    border-radius: 20px;
+    padding: 40px 50px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.form-card h2 {
+    text-align: center;
+    font-size: 1.8rem;
+    margin-bottom: 30px;
+}
+
+.social-login {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.social-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1rem;
+    transition: opacity 0.3s;
+}
+
+.social-btn i {
+    font-size: 1.2rem;
+    margin-right: 12px;
+}
+
+.social-btn.facebook {
+    background-color: #1877F2;
+    color: var(--white);
+}
+.social-btn.facebook:hover {
+    opacity: 0.9;
+}
+
+.social-btn.google {
+    background-color: var(--white);
+    color: #444; /* Cor do texto do Google */
+    border: 1px solid #ccc;
+}
+.social-btn.google:hover {
+    background-color: #f9f9f9;
+}
+.social-btn.google i {
+    color: #DB4437; /* Cor do ícone do Google */
+}
+
+/* Divisor "OU" */
+.divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: #aaa;
+    margin-bottom: 25px;
+}
+.divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid #ddd;
+}
+.divider span {
+    padding: 0 15px;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* Botões 'Celular' e 'E-mail' */
+.manual-options {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.btn-manual {
+    flex: 1; /* Faz os dois botões terem o mesmo tamanho */
+    background-color: #f0f0f0; /* Cinza claro */
+    color: var(--dark-color);
+    border: 1px solid #ddd;
+    padding: 14px 20px;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 500;
+    border-radius: 8px;
+    transition: background-color 0.3s;
+}
+
+.btn-manual:hover {
+    background-color: #e0e0e0;
+}
+
+
+
+/* --- ESTILOS DA PÁGINA CADASTRO-CLIENTE-FORM --- */
+
+/* Main container para o formulário */
+.cadastro-form-main {
+    padding: 40px 0 60px 0; /* Espaçamento vertical */
+    min-height: calc(100vh - 300px);
+}
+
+/* Container que segura as duas colunas */
+.form-grid-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 0; /* CORREÇÃO: Removida a margem de 30px */
+    
+    /* Em telas menores, os cards ficarão um sobre o outro */
+    flex-wrap: wrap; 
+}
+
+/* NOVO: Classe para as colunas */
+.form-column {
+    flex: 1; /* Faz a coluna crescer */
+    max-width: 500px; /* Limita a largura da coluna */
+    min-width: 300px; /* Garante uma largura mínima */
+    
+    /* Organiza o card e o item abaixo dele (botão ou toggle) */
+    display: flex;
+    flex-direction: column;
+    gap: 30px; /* Espaço entre o card e o item abaixo */
+}
+
+/* Estilo dos cards brancos (Dados Pessoais, Localização) */
+.form-card-group {
+    background-color: var(--white);
+    color: var(--text-dark);
+    border-radius: 20px;
+    padding: 30px 35px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    /* CORREÇÃO: Removemos 'flex: 1' e 'max-width: 500px' 
+      pois a '.form-column' agora controla isso.
+    */
+}
+
+.form-card-group h3 {
+    font-size: 1.5rem;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+/* Grid para os campos do formulário (2 colunas) */
+.form-grid-2-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Duas colunas de tamanho igual */
+    gap: 20px;
+}
+
+/* Estilo de cada grupo (label + input) */
+.form-group {
+    margin-bottom: 5px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: #555;
+    margin-bottom: 8px;
+}
+
+/* Estilo dos campos de texto (input) */
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="password"] {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background-color: #f9f9f9;
+    font-size: 1rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(93, 154, 155, 0.2);
+}
+
+/* Estilo para os campos de "upload" */
+.form-group-upload {
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 12px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.form-group-upload label {
+    margin-bottom: 0;
+}
+
+.upload-icons {
+    display: flex;
+    gap: 15px;
+    color: var(--primary-color);
+    font-size: 1.2rem;
+}
+
+.upload-icons i {
+    cursor: pointer;
+    transition: opacity 0.3s;
+}
+.upload-icons i:hover {
+    opacity: 0.7;
+}
+
+/* Toggle de Notificações */
+.form-notifications-toggle {
+    background-color: var(--white);
+    border-radius: 20px;
+    padding: 20px 30px;
+    /* CORREÇÃO: Removemos 'max-width: 500px' e 'margin: 0 auto...' 
+      A '.form-column' já cuida do alinhamento.
+    */
+    margin: 0; 
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text-dark);
+    font-weight: 500;
+}
+
+/* NOVO: Estilo para o texto do label do toggle */
+.toggle-label-text {
+    color: var(--text-dark);
+    font-weight: 500;
+}
+
+.custom-toggle {
+    position: relative;
+    display: inline-block;
+    width: 70px;
+    height: 34px;
+}
+
+.custom-toggle input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.toggle-ui {
+    position: absolute;
+    cursor: pointer; /* Garante que o cursor mude */
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #e57373; /* Vermelho (X) */
+    border-radius: 34px;
+    transition: .4s;
+    
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5px;
+}
+
+.toggle-icon {
+    color: white;
+    font-size: 1rem;
+}
+
+/* Esconde o ícone de 'check' por padrão */
+.toggle-icon.fa-check {
+    opacity: 0;
+}
+
+/* Mostra o ícone 'check' e muda a cor quando está checado */
+.custom-toggle input:checked + .toggle-ui {
+    background-color: #81c784; /* Verde (Check) */
+}
+.custom-toggle input:checked + .toggle-ui .fa-check {
+    opacity: 1;
+}
+.custom-toggle input:checked + .toggle-ui .fa-times {
+    opacity: 0;
+}
+
+/* Botões de Ação (Cancelar, Concluir) */
+.form-action-buttons {
+    display: flex;
+    justify-content: center; /* Centraliza os botões na coluna */
+    gap: 20px;
+}
+
+.btn-form-action {
+    padding: 14px 30px;
+    border: none;
+    border-radius: 50px;
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-form-action:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.btn-cancel {
+    background-color: #ef9a9a; /* Vermelho claro */
+    color: #c62828; /* Vermelho escuro */
+}
+.btn-cancel:hover {
+    background-color: #e57373;
+}
+
+.btn-submit {
+    background-color: #a5d6a7; /* Verde claro */
+    color: #2e7d32; /* Verde escuro */
+}
+.btn-submit:hover {
+    background-color: #81c784;
+}
+
+
+/* --- ESTILOS DA PÁGINA CADASTRO - CONCLUIDO - CLIENTE --- */
+
+/* Novo container principal para esta página */
+.success-main {
+    padding: 40px 0 60px 0;
+    min-height: calc(100vh - 300px);
+}
+
+/* Card do topo ("Parabéns!") */
+.success-card-header {
+    background: var(--white); /* Fundo branco sólido */
+    color: var(--text-dark);
+    border-radius: 20px;
+    padding: 35px 40px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    text-align: center; /* O texto no seu figma é centralizado */
+    margin-bottom: 40px; /* Espaço entre este card e o conteúdo abaixo */
+    
+    /* Centraliza o card se o container for mais largo */
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.success-card-header h2 {
+    font-size: 2rem;
+    margin-bottom: 10px;
+}
+
+.success-card-header p {
+    font-size: 1.1rem;
+    color: #555;
+    line-height: 1.5;
+}
+
+/* Container flex para as duas colunas de baixo */
+.success-bottom-content {
+    display: flex;
+    gap: 40px;
+    align-items: flex-start; /* Alinha o topo do card com o topo do botão */
+    
+    /* Em telas menores, fica um sobre o outro */
+    flex-wrap: wrap; 
+}
+
+/* Coluna da Esquerda (Recursos) */
+.success-card-resources {
+    flex: 1.2; /* Ocupa mais espaço */
+    min-width: 300px; /* Largura mínima */
+    background: var(--white); /* Fundo branco sólido */
+    color: var(--text-dark);
+    border-radius: 20px;
+    padding: 35px 40px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+.success-card-resources h3 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+}
+
+.success-card-resources ul li {
+    font-size: 1.1rem;
+    color: #333;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+}
+
+.success-card-resources ul li i {
+    color: #2e7d32; /* Verde escuro */
+    font-size: 1rem;
+    margin-right: 12px;
+}
+
+/* Coluna da Direita (Botões) */
+.success-actions-column {
+    flex: 0.8; /* Ocupa menos espaço */
+    min-width: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; /* Alinha os botões ao topo */
+    gap: 20px;
+}
+
+.btn-action {
+    padding: 20px 25px;
+    border-radius: 20px; /* Mais arredondado, como no figma */
+    text-align: center;
+    font-size: 1.15rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.btn-action:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+/* Botão 1 - Verde Claro */
+.success-btn-1 {
+    background-color: #d8f3d8; /* Verde mais claro (como no figma) */
+    color: #2e7d32;
+}
+
+/* Botão 2 - Cinza Escuro */
+.success-btn-3 {
+    background-color: var(--dark-color);
+    color: var(--white);
+}
+
+/* --- ESTILOS DAS PÁGINAS DE CANCELAMENTO --- */
+
+/* Botão Vermelho de Cancelar (Tela de Confirmação) */
+.success-btn-cancel {
+    background-color: #ef9a9a; /* Vermelho claro */
+    color: #c62828; /* Vermelho escuro */
+}
+.success-btn-cancel:hover {
+    background-color: #e57373;
+}
+
+/* Botão Azul de Voltar (Tela de Cancelado) */
+.success-btn-return {
+    background-color: #b3e5fc; /* Azul claro */
+    color: #01579b; /* Azul escuro */
+}
+.success-btn-return:hover {
+    background-color: #81d4fa;
+}
+
+/* Texto de link no rodapé da página (sem footer) */
+.footer-text-link {
+    text-align: center;
+    margin-top: 40px;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--white);
+    opacity: 0.9;
+}
+
+/* Ajuste para o card que só tem um parágrafo (Tela de Cancelado) */
+.success-card-resources p {
+    font-size: 1.1rem;
+    color: #333;
+    line-height: 1.6;
+}
+
+
+/* --- ESTILOS DO FORMULÁRIO DO PRESTADOR DE SERVIÇO --- */
+
+/* Mantém os outros cards lado a lado */
+.form-grid-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+
+/* Cada card comum (mantém largura fixa e alinhamento lado a lado) */
+.form-card-group {
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    flex: 1 1 460px; /* permite dois cards por linha */
+    box-sizing: border-box;
+}
+
+/* === SEÇÃO DE SERVIÇOS OFERECIDOS === */
+
+.service-selection-fieldset {
+  border: none;
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 25px 30px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+  margin-top: 20px;
+}
+
+/* Layout principal: duas colunas lado a lado */
+.service-selection-layout {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 30px;
+  margin-top: 15px;
+}
+
+/* Coluna de categorias (lado esquerdo) */
+.category-list-column {
+  flex: 0 0 260px;
+  background: #f8fafc;
+  border: 1px solid #e3e7eb;
+  border-radius: 10px;
+  padding: 15px;
+  box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.05);
+}
+
+.category-list-column ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.category-list-column li {
+  margin-bottom: 12px;
+}
+
+/* Botões de categoria */
+.category-list-column button {
+  width: 100%;
+  text-align: left;
+  background: #fff;
+  border: 1px solid #d1d5db;
+  padding: 10px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.category-list-column button:hover {
+  background: #e6f0ff;
+  border-color: #60a0a2;
+}
+
+.category-list-column button.active {
+  background: #60a0a2;
+  color: #fff;
+  border-color: #60a0a2;
+}
+
+/* Coluna de subcategorias (lado direito) */
+.subcategory-checkbox-column {
+  flex: 1;
+  background: #f9fafb;
+  border: 1px solid #e3e7eb;
+  border-radius: 10px;
+  padding: 20px 25px;
+  min-height: 260px;
+}
+
+.subcategory-checkbox-column h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 15px;
+  color: #374151;
+}
+
+/* Checkboxes */
+.services-checkbox-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+}
+
+.services-checkbox-container .checkbox-item {
+  width: 45%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.95rem;
+}
+
+.services-checkbox-container input[type="checkbox"] {
+  transform: scale(1.2);
+  accent-color: #60a0a2;
+}
+
+/* Mensagens de erro */
+.error-message {
+  color: #dc2626;
+  font-size: 0.9rem;
+  margin-top: 8px;
+}
+
+
+
+/* --- ESTILOS DA PÁGINA CADASTRO-CONCLUIDO-PRESTADOR --- */
+
+.provider-success-main {
+    padding: 40px 0 60px 0;
+    min-height: calc(100vh - 300px);
+}
+
+/* O .success-card-header (card "Parabéns") 
+   já foi estilizado na tela do cliente e será reutilizado! 
+*/
+
+/* Grid para as 3 colunas (Passos, Ações, Status) */
+.provider-success-grid {
+    display: grid;
+    /* Cria 3 colunas de tamanho igual */
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+/* Estilo base para os cards do grid */
+.provider-success-card {
+    background: var(--white);
+    color: var(--text-dark);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+.provider-success-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+/* Zera o estilo das listas */
+ul.step-list, ul.checklist, ul.status-list, ul.info-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+/* Lista "Próximos Passos" */
+ul.step-list li {
+    font-size: 0.95rem;
+    color: #555;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+ul.step-list li strong {
+    color: #333;
+    display: block; /* Faz o título ficar na linha de cima */
+}
+
+/* Listas com ícones (Checklist, Status, Info) */
+ul.checklist li, ul.status-list li, ul.info-list li {
+    display: flex;
+    align-items: center;
+    font-size: 1rem;
+    color: #333;
+    margin-bottom: 15px;
+    line-height: 1.4;
+}
+
+ul.checklist li i, ul.status-list li i, ul.info-list li i {
+    margin-right: 12px;
+    font-size: 1.1rem;
+    width: 20px;
+    text-align: center;
+}
+
+/* Cores dos ícones */
+ul.checklist li i { color: #2e7d32; } /* Verde */
+ul.status-list li i.fa-hourglass-half { color: #f57c00; } /* Laranja */
+ul.status-list li i.fa-check-square { color: #2e7d32; } /* Verde */
+ul.status-list li i.fa-user-clock { color: #1976d2; } /* Azul */
+ul.info-list li i { color: var(--primary-color); } /* Verde-azulado principal */
+
+/* Seção de Baixo (Card de Info + Botões) */
+.provider-success-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.provider-info-card {
+    background: var(--white);
+    color: var(--text-dark);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    flex: 1; /* Faz o card crescer */
+}
+.provider-info-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+}
+
+.provider-action-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 300px; /* Largura fixa para os botões */
+}
+
+/* Os botões .btn-action, .success-btn-1, e .success-btn-2
+   já foram estilizados na tela do cliente e serão reutilizados! 
+*/
+
+/* O .footer-text-link também já foi estilizado. */
+
+
+/* --- Responsividade para telas menores --- */
+@media (max-width: 900px) {
+    .provider-success-grid {
+        grid-template-columns: 1fr; /* Uma coluna */
+    }
+    .provider-success-bottom {
+        flex-direction: column; /* Botões ficam embaixo do card de info */
+    }
+    .provider-action-buttons {
+        width: 100%;
+        flex-direction: row; /* Botões lado a lado no celular */
+    }
+    .provider-action-buttons .btn-action {
+        flex: 1; /* Faz os botões ocuparem o espaço */
+    }
+}
+@media (max-width: 500px) {
+    .provider-action-buttons {
+        flex-direction: column; /* Botões um embaixo do outro */
+    }
+}
+
+
+
+/* --- PÁGINAS DE CANCELAMENTO DO CADASTRO DO PRESTADOR --- */
+
+/* --- ESTILOS DAS PÁGINAS DE SUCESSO/CANCELAMENTO (Cliente e Prestador) --- */
+
+/* Container principal para estas páginas */
+.success-main {
+    padding: 40px 0 60px 0;
+    min-height: calc(100vh - 300px); /* Ajuste 300px se o header for diferente */
+}
+
+/* Card do topo ("Parabéns!" ou "Tem certeza?") */
+.success-card-header {
+    background: var(--white); 
+    color: var(--text-dark);
+    border-radius: 20px;
+    padding: 35px 40px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    text-align: center; 
+    margin-bottom: 40px; 
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.success-card-header h2 { font-size: 2rem; margin-bottom: 10px; }
+.success-card-header p { font-size: 1.1rem; color: #555; line-height: 1.5; }
+
+/* Container flex para as duas colunas de baixo (Cards) */
+.success-bottom-content {
+    display: flex;         /* <<< ESSENCIAL PARA ALINHAR OS CARDS */
+    gap: 40px;           /* Espaço entre os cards */
+    align-items: flex-start; /* Alinha o topo dos cards */
+    flex-wrap: wrap;       /* Quebra linha em telas menores */
+    margin-bottom: 40px;   /* Espaço antes dos botões/texto rodapé */
+}
+
+/* Estilo base para os cards de baixo (Recursos, Estatísticas, etc.) */
+/* Usamos .provider-success-card como base, pode renomear se quiser */
+.provider-success-card {
+    background: var(--white);
+    color: var(--text-dark);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    flex: 1; /* Faz os cards dividirem o espaço */
+    min-width: 300px; /* Largura mínima */
+}
+.provider-success-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+/* Listas dentro dos cards */
+ul.step-list, ul.checklist, ul.status-list, ul.info-list { list-style: none; padding-left: 0; }
+ul.step-list li { font-size: 0.95rem; color: #555; margin-bottom: 15px; line-height: 1.5; }
+ul.step-list li strong { color: #333; display: block; }
+ul.checklist li, ul.status-list li, ul.info-list li { display: flex; align-items: center; font-size: 1rem; color: #333; margin-bottom: 15px; line-height: 1.4; }
+ul.checklist li i, ul.status-list li i, ul.info-list li i { margin-right: 12px; font-size: 1.1rem; width: 20px; text-align: center; }
+/* Cores dos ícones (ajuste conforme necessário) */
+ul.checklist li i { color: var(--green-success-dark, #2e7d32); }
+ul.status-list li i.fa-hourglass-half { color: #f57c00; }
+ul.status-list li i.fa-check-square { color: var(--green-success-dark, #2e7d32); }
+ul.status-list li i.fa-user-clock { color: #1976d2; }
+ul.info-list li i { color: var(--primary-color); }
+.cancel-info-card .info-list li i { color: var(--dark-color); font-size: 1rem; } /* Ícones específicos do card de cancelamento */
+
+
+/* Container para os botões lado a lado (Sim/Não Cancelar) */
+.cancel-action-buttons {
+    display: flex;
+    gap: 20px;
+    margin-top: 30px; /* Já tem margem do .success-bottom-content */
+    justify-content: center;
+    width: 100%;
+    flex-wrap: wrap;
+}
+.cancel-action-buttons .btn-action { /* Estilo comum dos botões */
+    flex: 1; min-width: 200px; max-width: 300px; padding: 18px 20px;
+    border-radius: 20px; text-align: center; font-size: 1.1rem; font-weight: 700;
+    text-decoration: none; transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1); border: none;
+}
+.cancel-action-buttons .btn-action:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 6px 20px rgba(0,0,0,0.15); }
+
+/* Cores específicas dos botões de Cancelamento */
+.btn-cancel-confirm { background-color: var(--red-cancel-light, #ef9a9a); color: var(--red-cancel-dark, #c62828); }
+.btn-cancel-confirm:hover { background-color: #e57373; }
+.btn-continue-cadastro { background-color: var(--green-success-light, #a5d6a7); color: var(--green-success-dark, #2e7d32); }
+.btn-continue-cadastro:hover { background-color: #81c784; }
+
+/* Botões da tela de Cancelado (Tentar Novamente / Voltar) */
+.success-actions-column { /* Usado na tela de cancelado final */
+     flex: 0.8; min-width: 300px; display: flex; flex-direction: column;
+     justify-content: flex-start; gap: 20px;
+ }
+.success-btn-return { background-color: var(--blue-return-light, #b3e5fc); color: var(--blue-return-dark, #01579b); }
+.success-btn-return:hover { background-color: #81d4fa; }
+/* O .success-btn-1 (Tentar novamente) já usa o verde */
+
+/* Texto de link no rodapé */
+.footer-text-link {
+    text-align: center; margin-top: 25px; font-size: 1.05rem; font-weight: 500;
+    color: var(--text-light); opacity: 0.9; line-height: 1.5;
+}
+.footer-text-link:last-of-type { margin-top: 15px; margin-bottom: 20px; }
+
+/* Responsividade */
+@media (max-width: 768px) {
+    /* Empilha os cards */
+    .success-bottom-content {
+        gap: 30px; /* Ajusta o espaço vertical */
+    }
+    /* Empilha os botões de confirmação */
+    .cancel-action-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    .cancel-action-buttons .btn-action {
+        width: 100%; max-width: 350px; min-width: unset;
+    }
+     /* Empilha os botões da tela de cancelado final */
+     .success-actions-column {
+         width: 100%; align-items: center;
+     }
+     .success-actions-column .btn-action {
+         width: 100%; max-width: 350px;
+     }
+}
+
+
+/* --- PÁGINA DE LOGIN --- */
+
+/* Ajustes no card de login */
+.login-card {
+    padding: 40px 50px; /* Mantém o padding padrão */
+}
+
+/* Inputs de login (reutiliza o estilo do prestador - fundo branco) */
+.login-card .form-group input[type="email"],
+.login-card .form-group input[type="password"] {
+    background-color: var(--white);
+    border: 1px solid #ccc;
+    border-radius: 10px; /* Arredondado como no figma */
+}
+
+/* Espaçamento entre os campos */
+.login-card .form-group {
+    margin-bottom: 20px;
+}
+
+/* Container para os links abaixo dos inputs */
+.login-options {
+    margin-top: 5px;
+    margin-bottom: 25px;
+    font-size: 0.95rem;
+}
+
+/* Link "Esqueci minha senha" */
+.forgot-password {
+    display: block; /* Ocupa a linha toda (necessário para text-align funcionar) */
+    text-align: center; /* <<< MUDOU AQUI PARA CENTRALIZAR */
+    color: var(--primary-color);
+    font-weight: 500;
+    text-decoration: none;
+    margin-bottom: 15px; /* Espaço antes do link de cadastro */
+}
+
+.forgot-password:hover {
+    text-decoration: underline;
+}
+
+/* Texto e link "Ainda não tem conta?" */
+.register-link {
+    text-align: center;
+    color: #555;
+}
+.register-link a {
+    color: var(--primary-color);
+    font-weight: 500;
+    text-decoration: none;
+}
+.register-link a:hover {
+    text-decoration: underline;
+}
+
+/* Botão "Entrar" */
+.btn-login {
+    background-color: var(--dark-color); /* Cinza azulado escuro */
+    color: var(--white);
+    font-size: 1.1rem;
+    font-weight: 700;
+    border: none;
+    padding: 14px 20px; /* Altura do botão */
+    border-radius: 50px; /* Bem arredondado */
+    cursor: pointer;
+    width: 100%; /* Ocupa a largura toda */
+    transition: background-color 0.3s, transform 0.2s;
+    margin-top: 10px; /* Espaço acima do botão */
+}
+.btn-login:hover {
+    background-color: #4a5a6a; /* Tom mais escuro */
+    transform: translateY(-2px);
+}
+
+/* --- ESTILOS PÁGINA DASHBOARD CLIENTE --- */
+
+/* Body da página de dashboard */
+.dashboard-page {
+    background-color: #f4f7f6; /* Fundo cinza claro */
+}
+
+/* Header da Área Logada */
+.header-logged-in {
+    background-color: #60a0a2; /* Sua cor personalizada */
+    color: white;
+    padding: 12px 0;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+}
+
+.header-logged-in .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Logo no Header Logado */
+.header-logged-in .logo-simple {
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+}
+.header-logged-in .logo-simple i {
+    margin-right: 8px;
+    font-size: 1.3rem;
+}
+
+/* Barra de Busca */
+.header-search {
+    display: flex;
+    flex-grow: 0.4;
+    margin: 0 30px;
+}
+.header-search input {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 25px 0 0 25px;
+    flex-grow: 1;
+    font-size: 0.95rem;
+    outline: none;
+}
+.header-search button {
+    padding: 10px 18px;
+    border: none;
+    background-color: #ffffff;
+    color: #60a0a2; /* Cor do ícone combinando com header */
+    border-radius: 0 25px 25px 0;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.2s ease;
+}
+.header-search button:hover {
+    background-color: #f0f0f0;
+}
+
+/* Navegação do Header (Ícones e Perfil) */
+.header-nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+.header-nav a, .header-nav button {
+    color: white;
+    text-decoration: none;
+    font-size: 1.3rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: opacity 0.2s ease;
+}
+.header-nav a:hover, .header-nav button:hover {
+    opacity: 0.85;
+}
+.header-nav .nav-profile span {
+    font-size: 0.9rem;
+    font-weight: 500;
+    display: inline-block;
+}
+.profile-avatar-small {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+}
+.nav-logout span {
+     font-size: 0.9rem;
+     font-weight: 500;
+}
+.nav-logout i {
+    font-size: 1.2rem;
+}
+
+/* Seção de Boas-vindas (Largura Total - Padding corrigido) */
+.welcome-section {
+    background-color: #60a0a2; /* Cor igual ao header */
+    padding: 50px 0; /* Padding vertical SIMPLIFICADO */
+    text-align: center;
+    margin-bottom: 40px;
+    width: 100%;
+}
+.welcome-section .container {
+     padding-left: 15px;
+     padding-right: 15px;
+}
+.welcome-section h1 {
+    font-size: 2.2rem;
+    margin-bottom: 15px;
+    color: #ffffff; /* Texto branco */
+    font-weight: 700;
+}
+.welcome-section p {
+    font-size: 1.3rem;
+    color: #ffffff; /* Texto branco */
+    font-weight: 400;
+    opacity: 0.9; /* Leve transparência no subtítulo */
+}
+
+/* Conteúdo Principal (dentro do container após welcome) */
+.dashboard-main .container {
+    padding-top: 10px;
+}
+
+/* Seção de Categorias Rápidas */
+.quick-categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 25px;
+    margin-bottom: 50px;
+}
+.category-card {
+    background-color: white;
+    padding: 30px 20px;
+    border-radius: 15px;
+    text-align: center;
+    text-decoration: none;
+    color: #333;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.07);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: 2px solid transparent;
+}
+.category-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+.category-card.active {
+     border-color: #60a0a2; /* Cor primária */
+     box-shadow: 0 8px 18px rgba(96, 160, 162, 0.25); /* Sombra na cor primária */
+}
+.category-card i {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    display: block;
+    color: #60a0a2; /* Cor primária */
+}
+.category-card span {
+    font-weight: 500;
+    font-size: 1rem;
+}
+
+/* --- INÍCIO: ESTILOS FALTANTES PARA PROFISSIONAIS --- */
+/* Seção Profissionais em Destaque */
+.featured-professionals {
+    margin-bottom: 50px;
+}
+.featured-professionals h2 {
+    font-size: 1.8rem;
+    color: #333;
+    margin-bottom: 30px;
+    text-align: left;
+    font-weight: 700;
+}
+.professionals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+/* Card do Profissional */
+.professional-card {
+    background-color: #ffffff;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    text-align: center;
+    position: relative;
+    transition: box-shadow 0.3s ease;
+    border: 1px solid #eee;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Ajuda a alinhar botões em cards de mesma altura */
+}
+.professional-card:hover {
+     box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+}
+.professional-photo {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 0 auto 15px auto;
+    border: 3px solid #eee;
+    background-color: #e9ecef;
+}
+.favorite-icon {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    font-size: 1.6rem;
+    cursor: pointer;
+    transition: color 0.2s ease, transform 0.2s ease;
+    z-index: 2;
+}
+.favorite-icon.far { /* Coração vazio */
+    color: #adb5bd;
+}
+.favorite-icon.far:hover {
+     color: #899097;
+}
+.favorite-icon.fas { /* Coração preenchido */
+    color: #e44d5c;
+}
+.favorite-icon.fas:hover {
+     color: #c83341;
+}
+.favorite-icon:active {
+    transform: scale(0.9);
+}
+.professional-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 5px;
+    color: #343a40;
+}
+.professional-category {
+    font-size: 0.9rem;
+    color: #6c757d;
+    margin-bottom: 10px;
+}
+.professional-price {
+    font-size: 1rem;
+    color: #28a745;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+.professional-rating {
+    margin-bottom: 15px;
+    color: #ffc107;
+    font-size: 1rem;
+}
+.professional-rating .far.fa-star {
+     color: #e0e0e0;
+}
+
+/* Botões de Ação no Card */
+.professional-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 20px;
+}
+.professional-actions .btn {
+    padding: 10px 0;
+    width: 48%;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.professional-actions .btn-secondary { /* Ver Perfil */
+    background-color: #ffffff;
+    color: #6c757d;
+    border-color: #dee2e6;
+}
+.professional-actions .btn-secondary:hover {
+    background-color: #f8f9fa;
+    border-color: #ced4da;
+    color: #495057;
+}
+.professional-actions .btn-primary { /* Solicitar Orçamento */
+    background-color: #60a0a2; /* Cor primária */
+    color: white;
+    border-color: #60a0a2;
+}
+.professional-actions .btn-primary:hover {
+    background-color: #4a7c7e; /* Cor primária mais escura */
+    border-color: #4a7c7e;
+}
+/* --- FIM: ESTILOS FALTANTES PARA PROFISSIONAIS --- */
+
+
+/* Seção Resumo dos Últimos Serviços */
+.last-services-summary {
+    margin-bottom: 50px;
+}
+.last-services-summary h2 {
+    font-size: 1.8rem;
+    color: #333;
+    margin-bottom: 30px;
+    font-weight: 700;
+}
+.service-status-card {
+    background-color: #ffffff;
+    border-radius: 15px;
+    padding: 30px 35px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    border: 1px solid #eee;
+}
+.service-status-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.service-status-card li {
+    display: flex;
+    align-items: center;
+    font-size: 1.1rem;
+    color: #343a40;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+.service-status-card li:last-child {
+    margin-bottom: 0;
+}
+.service-status-card li i {
+    font-size: 1.5rem;
+    margin-right: 18px;
+    width: 30px;
+    text-align: center;
+}
+/* --- CORREÇÃO: Seletores CSS Padrão para cores dos ícones --- */
+.service-status-card li i.fa-clipboard-list { color: #17a2b8; } /* Azul info */
+.service-status-card li i.fa-clock { color: #ffc107; } /* Amarelo warning */
+.service-status-card li i.fa-check-square { color: #28a745; } /* Verde success */
+.service-status-card li i.fa-times-circle { color: #dc3545; } /* Vermelho danger */
+/* --- FIM DA CORREÇÃO --- */
+
+.status-count {
+    margin-left: auto;
+    background-color: #e9ecef;
+    color: #495057;
+    font-weight: bold;
+    font-size: 0.9rem;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+/* --- INÍCIO: ESTILOS PARA SEÇÃO SOBRE NÓS --- */
+.about-us-section.dashboard-about {
+    background-color: #ffffff;
+    padding: 40px;
+    border-radius: 15px;
+    margin-bottom: 50px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    border: 1px solid #eee;
+}
+.dashboard-about h2 {
+    font-size: 1.8rem;
+    color: #333;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+.dashboard-about p {
+     color: #555;
+     line-height: 1.7; /* Maior espaçamento entre linhas */
+     margin-bottom: 15px;
+}
+.dashboard-about p:last-of-type { /* Remove margem do último parágrafo antes da assinatura */
+    margin-bottom: 0;
+}
+.dashboard-about .signature {
+    text-align: right;
+    margin-top: 30px;
+    font-weight: bold;
+    font-style: italic;
+    color: #60a0a2; /* Cor primária */
+}
+/* --- FIM: ESTILOS PARA SEÇÃO SOBRE NÓS --- */
+
+
+/* Footer (já deve estar estilizado, mas pode precisar de ajustes de margem) */
+footer {
+    margin-top: 50px;
+}
+
+/* --- INÍCIO: RESPONSIVIDADE (Re-adicionada) --- */
+@media (max-width: 992px) {
+    .header-search {
+        flex-grow: 0.3;
+        margin: 0 15px;
+    }
+    .header-nav {
+        gap: 15px;
+    }
+    .professionals-grid {
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .header-logged-in .container {
+        flex-wrap: wrap;
+        justify-content: space-between; /* Mantém logo na esquerda e nav na direita */
+    }
+    .header-search {
+        order: 3;
+        width: 100%; /* Ocupa toda largura abaixo */
+        margin: 15px 0 5px 0; /* Espaçamento */
+        flex-grow: 1;
+    }
+    .header-nav {
+        order: 2;
+        gap: 15px; /* Ajuste o gap */
+    }
+     .header-nav .nav-profile span, .nav-logout span {
+        display: none;
+    }
+    .header-nav a, .header-nav button {
+        font-size: 1.2rem;
+    }
+
+    .welcome-section { padding: 40px 0; }
+    .welcome-section h1 { font-size: 1.8rem; }
+    .welcome-section p { font-size: 1.1rem; }
+
+    .quick-categories {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+    .category-card { padding: 20px 15px; }
+    .category-card i { font-size: 2.5rem; }
+
+    .professionals-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .service-status-card { padding: 25px 20px; }
+    .service-status-card li { font-size: 1rem; margin-bottom: 15px;}
+    .service-status-card li i { font-size: 1.3rem; margin-right: 12px;}
+    .status-count { width: 24px; height: 24px; font-size: 0.8rem;}
+
+    .about-us-section.dashboard-about { padding: 30px 20px; }
+}
+/* --- FIM: RESPONSIVIDADE --- */
+
+/* --- ESTILOS MENU DROPDOWN PERFIL --- */
+
+.profile-menu-container {
+    position: relative; /* Essencial para posicionar o dropdown */
+    display: inline-block; /* Para se comportar bem com outros itens do nav */
+}
+
+/* Ajusta o botão/link que dispara o menu */
+.nav-profile {
+    cursor: pointer; /* Indica que é clicável */
+    background: none;
+    border: none;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 10px; /* Adiciona padding para área de clique */
+    border-radius: 6px;
+    transition: background-color 0.2s ease;
+}
+.nav-profile:hover,
+.nav-profile.active { /* Estilo quando menu está ativo */
+     background-color: rgba(255, 255, 255, 0.15); /* Fundo sutil */
+}
+.nav-profile img { /* Garante que a imagem do avatar esteja correta */
+     width: 32px;
+     height: 32px;
+     border-radius: 50%;
+     object-fit: cover;
+     border: 1px solid rgba(255, 255, 255, 0.8);
+}
+.nav-profile span {
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+/* Seta (opcional) */
+.profile-menu-arrow {
+    font-size: 0.7rem;
+    margin-left: 5px;
+    transition: transform 0.2s ease;
+}
+.nav-profile.active .profile-menu-arrow {
+    transform: rotate(180deg); /* Gira a seta quando ativo */
+}
+
+
+/* O Menu Dropdown em si */
+.profile-dropdown-menu {
+    display: none; /* Escondido por padrão */
+    position: absolute;
+    top: 100%; /* Posiciona logo abaixo do botão */
+    right: 0; /* Alinha à direita do container */
+    background-color: white;
+    min-width: 200px; /* Largura mínima */
+    box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+    border-radius: 8px;
+    z-index: 1001; /* Garante que fique acima de outros elementos */
+    margin-top: 8px; /* Pequeno espaço entre botão e menu */
+    overflow: hidden; /* Garante cantos arredondados */
+    border: 1px solid #eee;
+}
+
+/* Mostra o menu quando o container tem a classe 'active' (via JS) */
+.profile-menu-container.active .profile-dropdown-menu {
+    display: block;
+}
+
+.profile-dropdown-menu ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.profile-dropdown-menu li a {
+    display: flex; /* Para alinhar ícone e texto */
+    align-items: center;
+    gap: 12px; /* Espaço entre ícone e texto */
+    padding: 12px 18px;
+    text-decoration: none;
+    color: #333; /* Cor do texto */
+    font-size: 0.95rem;
+    white-space: nowrap; /* Evita quebra de linha */
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.profile-dropdown-menu li a i {
+    font-size: 1rem;
+    width: 18px; /* Largura fixa para alinhar ícones */
+    text-align: center;
+    color: #6c757d; /* Cor cinza para ícones */
+}
+
+.profile-dropdown-menu li a:hover {
+    background-color: #f8f9fa; /* Fundo cinza claro no hover */
+    color: #000;
+}
+.profile-dropdown-menu li a:hover i {
+    color: #60a0a2; /* Cor primária no ícone no hover */
+}
+
+/* Adiciona uma linha divisória se necessário */
+.profile-dropdown-menu li.divider {
+    height: 1px;
+    margin: 8px 0;
+    overflow: hidden;
+    background-color: #e9ecef;
+}
+
+
+
+/* --- ESTILOS PÁGINA MINHA CONTA CLIENTE --- */
+
+.profile-page {
+    background-color: #f8f9fa; /* Fundo um pouco diferente do dashboard */
+}
+
+/* Main da Página de Perfil */
+.profile-main {
+    padding-top: 30px; /* Espaço abaixo do header */
+    padding-bottom: 50px;
+}
+
+/* Header do Perfil (Avatar, Nome, Ações) */
+.profile-header-section {
+    background-color: #ffffff;
+    border-radius: 15px;
+    padding: 30px 40px;
+    margin-bottom: 40px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    flex-wrap: wrap; /* Para telas menores */
+    border: 1px solid #eee;
+}
+
+.profile-header-avatar {
+    position: relative;
+}
+#profile-avatar-large {
+    width: 120px; /* Avatar maior */
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #e9ecef; /* Borda mais grossa */
+}
+/* Estilo para botão de alterar foto (futuro) */
+.change-avatar-btn {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: background-color 0.2s ease;
+}
+.change-avatar-btn:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+.profile-header-info {
+    flex-grow: 1; /* Ocupa espaço disponível */
+}
+#profile-name {
+    font-size: 2rem; /* Nome maior */
+    font-weight: 700;
+    color: #343a40;
+    margin: 0 0 5px 0;
+}
+#profile-email,
+#profile-phone {
+    font-size: 1rem;
+    color: #6c757d;
+    margin: 5px 0;
+    word-break: break-all; /* Quebra email longo se necessário */
+}
+#profile-phone {
+    font-weight: 500;
+}
+
+.profile-header-actions {
+    display: flex;
+    flex-direction: column; /* Botões um abaixo do outro */
+    align-items: flex-start; /* Alinha à esquerda */
+    gap: 15px;
+}
+
+/* Estilo para toggle de notificações (se usar) */
+.notification-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px; /* Espaço antes dos botões */
+}
+.notification-toggle label:not(.toggle-switch) { /* Label de texto */
+    font-size: 0.9rem;
+    color: #495057;
+    cursor: pointer;
+}
+/* (Necessário CSS para .toggle-switch, .slider se for implementar) */
+
+.profile-header-actions .btn {
+    padding: 8px 15px;
+    font-size: 0.9rem;
+    display: inline-flex; /* Para alinhar ícone e texto */
+    align-items: center;
+    gap: 8px;
+}
+.profile-header-actions .btn i {
+    font-size: 1rem;
+}
+.btn-change-password {
+    background-color: #ffc107; /* Amarelo */
+    border-color: #ffc107;
+    color: #212529; /* Texto escuro */
+}
+.btn-change-password:hover {
+    background-color: #e0a800;
+    border-color: #d39e00;
+}
+
+.btn-delete-account {
+    background-color: #dc3545; /* Vermelho */
+    border-color: #dc3545;
+    color: white;
+}
+.btn-delete-account:hover {
+    background-color: #c82333;
+    border-color: #bd2130;
+}
+
+.btn-chat-account {
+    background-color: #808080; /* Cinza */
+    border-color: #808080;
+    color: white;
+}
+.btn-chat-account:hover {
+    background-color: #808080;
+    border-color: #808080;
+}
+
+
+
+/* Seção Principal de Detalhes */
+.profile-details-section {
+    margin-bottom: 40px;
+}
+.profile-details-section h2 {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #eee; /* Linha sutil abaixo do título */
+    padding-bottom: 10px;
+}
+.profile-details-section h2 i { /* Ícone no título */
+    margin-right: 10px;
+    color: #60a0a2; /* Cor primária */
+}
+
+
+/* Grid para os Cards de Detalhes */
+.profile-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+/* Card de Detalhes */
+.profile-card {
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    border: 1px solid #eee;
+    overflow: hidden; /* Para garantir que o header não vaze */
+}
+.profile-card-header {
+    background-color: #f8f9fa; /* Fundo cinza claro para header do card */
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+}
+.profile-card-header h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #495057;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.profile-card-header h3 i {
+    color: #6c757d; /* Cor do ícone no título */
+}
+
+.btn-edit {
+    background: none;
+    border: none;
+    color: #60a0a2; /* Cor primária */
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 5px; /* Área de clique */
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.btn-edit i {
+    font-size: 0.8rem;
+}
+.btn-edit:hover {
+    color: #4a7c7e; /* Cor mais escura */
+}
+
+.profile-card-body {
+    padding: 20px 25px;
+}
+.profile-card-body p {
+    margin: 0 0 12px 0;
+    font-size: 0.95rem;
+    color: #333;
+    line-height: 1.5;
+}
+.profile-card-body p:last-child {
+    margin-bottom: 0;
+}
+.profile-card-body strong {
+    color: #555;
+    margin-right: 5px;
+    display: inline-block; /* Garante espaço */
+    min-width: 100px; /* Alinha os valores (ajuste conforme necessário) */
+}
+.profile-card-body span {
+    color: #666;
+    word-break: break-word; /* Quebra texto se necessário */
+}
+
+/* Formulário de Edição dentro do Card */
+.profile-edit-form {
+    padding: 20px 25px;
+    background-color: #fdfdfd; /* Fundo levemente diferente */
+    border-top: 1px solid #eee;
+}
+.profile-edit-form h4 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #495057;
+}
+.profile-edit-form .form-group {
+    margin-bottom: 15px;
+}
+.profile-edit-form .form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: #555;
+}
+.profile-edit-form .form-group input[type="text"],
+.profile-edit-form .form-group input[type="email"] { /* Se permitir editar email */
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    box-sizing: border-box; /* Garante padding dentro da largura */
+}
+.profile-edit-form .form-actions {
+    display: flex;
+    justify-content: flex-end; /* Botões à direita */
+    gap: 10px;
+    margin-top: 20px;
+}
+.profile-edit-form .btn {
+    padding: 8px 18px;
+    font-size: 0.9rem;
+}
+/* Mensagens de feedback da edição */
+.edit-message {
+    margin-top: 15px;
+    font-size: 0.9rem;
+    text-align: right;
+}
+.edit-message.success { color: green; }
+.edit-message.error { color: red; }
+
+
+/* Seções Placeholder */
+.placeholder-section {
+    background-color: #ffffff;
+    border-radius: 10px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    border: 1px dashed #eee; /* Borda tracejada */
+    color: #adb5bd; /* Texto cinza claro */
+    text-align: center;
+}
+.placeholder-section h2 {
+    border-bottom: none; /* Remove linha do título */
+    color: #6c757d;
+}
+.placeholder-section i { /* Ícone no título */
+    color: #ced4da;
+}
+
+/* Responsividade Adicional para Perfil */
+@media (max-width: 768px) {
+    .profile-header-section {
+        flex-direction: column; /* Empilha header em telas pequenas */
+        text-align: center;
+        padding: 25px;
+        gap: 20px;
+    }
+    .profile-header-avatar {
+        margin-bottom: 10px;
+    }
+    #profile-avatar-large {
+        width: 100px;
+        height: 100px;
+    }
+    .profile-header-actions {
+        flex-direction: row; /* Botões lado a lado */
+        flex-wrap: wrap;
+        justify-content: center; /* Centraliza botões */
+        width: 100%;
+    }
+    .profile-header-actions .btn {
+        flex-grow: 1; /* Faz botões ocuparem espaço */
+        min-width: 150px;
+    }
+
+    .profile-cards-grid {
+        grid-template-columns: 1fr; /* 1 coluna */
+        gap: 20px;
+    }
+    .profile-card-body strong {
+        min-width: auto; /* Remove alinhamento fixo */
+        display: block; /* Nome do campo em linha separada */
+        margin-bottom: 3px;
+    }
+    .profile-card-body span {
+         display: block; /* Valor em linha separada */
+         margin-left: 0; /* Remove indentação */
+    }
+}
+
+
+/* PÁGINA DE SERVIÇOS QUE A PLATAFORMA TEM - NA TELA DO CLIENTE */
+
+/* Layout principal de 2 colunas */
+
+
+/* Coluna da Esquerda (Categorias) */
+.category-list-column {
+    flex: 0 0 280px; /* Largura fixa de 280px */
+    background: #f9f9f9;
+    border-radius: 8px;
+    padding: 15px;
+    border: 1px solid #eee;
+}
+.category-list-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.category-list-column li {
+    margin-bottom: 10px;
+}
+.category-list-column button {
+    width: 100%;
+    padding: 15px;
+    font-size: 16px;
+    font-weight: 500;
+    text-align: left;
+    background-color: #fff;
+    color: #333;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.category-list-column button:hover {
+    background-color: #f0f0f0;
+    border-color: #60a0a2;
+}
+/* Estilo do botão ATIVO (selecionado) */
+.category-list-column button.active {
+    background-color: #60a0a2;
+    color: white;
+    border-color: #60a0a2;
+}
+
+/* Coluna da Direita (Grid de Subcategorias) */
+.subcategory-grid-column {
+    flex: 1; /* Ocupa o resto do espaço */
+}
+#subcategory-grid-title {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #333;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+}
+.subcategory-card-container {
+    display: grid;
+    /* Cria um grid responsivo de cards */
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+/* O card de cada subcategoria */
+.subcategory-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    text-align: center;
+    text-decoration: none;
+    color: #333;
+    transition: all 0.2s ease;
+    min-height: 120px; /* Altura mínima */
+}
+.subcategory-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    border-color: #60a0a2;
+}
+.subcategory-card i {
+    font-size: 30px;
+    color: #60a0a2;
+    margin-bottom: 15px;
+}
+.subcategory-card span {
+    font-weight: 500;
+    font-size: 16px;
+}
+
+
+/* --- LISTA DE PROFISSIONAIS lá na tela do CLIENTE--- */
+
+.professionals-list-page {
+    background-color: #f8f9fa; /* Fundo claro */
+}
+
+.professionals-list-main {
+    padding: 30px 0 50px 0;
+}
+
+/* Tag da Categoria no Topo */
+.category-filter-header {
+    margin-bottom: 20px;
+}
+
+
+/* Header da Lista (Título + Busca) */
+.list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap; /* Quebra linha em telas menores */
+    gap: 15px;
+}
+#page-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #333;
+    margin: 0;
+}
+.professionals-search-bar {
+    display: flex;
+    min-width: 300px; /* Largura mínima da busca */
+}
+#professional-search-input {
+    flex-grow: 1;
+    padding: 10px 15px;
+    border: 1px solid #ced4da;
+    border-right: none;
+    border-radius: 8px 0 0 8px;
+    font-size: 0.95rem;
+    outline: none;
+}
+#professional-search-button {
+    padding: 10px 15px;
+    border: 1px solid #ced4da;
+    background-color: #f8f9fa;
+    color: #60a0a2; /* Cor primária */
+    border-radius: 0 8px 8px 0;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+#professional-search-button:hover {
+    background-color: #e9ecef;
+}
+
+/* Grid de Resultados */
+.professionals-results-grid {
+    display: flex; /* Usar flexbox com wrap para os cards */
+    flex-direction: column; /* Empilha os cards verticalmente */
+    gap: 20px; /* Espaço entre os cards */
+}
+.loading-placeholder, .no-results {
+    text-align: center;
+    color: #6c757d;
+    padding: 40px;
+    font-size: 1.1rem;
+    font-style: italic;
+}
+
+/* Card Individual na Lista */
+.professional-list-card {
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+    border: 1px solid #eee;
+    padding: 20px 25px;
+    display: flex;
+    gap: 20px;
+    align-items: center; /* Alinha verticalmente */
+    transition: box-shadow 0.2s ease;
+}
+.professional-list-card:hover {
+     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+}
+
+/* Seção Esquerda (Foto) */
+.card-left .pro-list-photo {
+    width: 80px; /* Tamanho da foto na lista */
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #f0f0f0;
+}
+
+/* Seção Central (Infos) */
+.card-center {
+    flex-grow: 1; /* Ocupa o espaço disponível */
+}
+.card-center h2 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #343a40;
+    margin: 0 0 5px 0;
+}
+.pro-list-category {
+    font-size: 0.9rem;
+    color: #6c757d;
+    margin-bottom: 8px;
+}
+.pro-list-view-profile-link {
+    color: #60a0a2; /* Cor primária */
+    text-decoration: none;
+    font-weight: 500;
+    margin-left: 10px;
+}
+.pro-list-view-profile-link:hover {
+    text-decoration: underline;
+}
+.pro-list-distance, .pro-list-price {
+    font-size: 0.95rem;
+    color: #555;
+    margin-bottom: 5px;
+}
+.pro-list-price {
+    font-weight: 500;
+    color: #28a745; /* Verde */
+}
+.pro-list-rating {
+    font-size: 0.9rem;
+    color: #ffc107; /* Amarelo */
+}
+.pro-list-rating span { /* Número de avaliações */
+    color: #6c757d;
+    margin-left: 8px;
+    font-size: 0.85rem;
+}
+
+/* Seção Direita (Botões) */
+.card-right {
+    display: flex;
+    flex-direction: column; /* Botões um abaixo do outro */
+    gap: 10px;
+    align-items: flex-end; /* Alinha à direita */
+}
+.card-right .btn {
+    padding: 8px 15px; /* Tamanho dos botões */
+    font-size: 0.85rem;
+    font-weight: 500;
+    min-width: 150px; /* Largura mínima */
+    text-align: center;
+    border-radius: 6px;
+}
+.btn-request-quote-list { /* Botão Primário */
+    background-color: #60a0a2;
+    border-color: #60a0a2;
+    color: white;
+}
+.btn-request-quote-list:hover {
+    background-color: #4a7c7e;
+    border-color: #4a7c7e;
+}
+.btn-chat-list { /* Botão Secundário */
+    background-color: #f8f9fa;
+    border-color: #dee2e6;
+    color: #495057;
+}
+.btn-chat-list:hover {
+    background-color: #e9ecef;
+    border-color: #ced4da;
+}
+
+/* Responsividade para Lista de Profissionais */
+@media (max-width: 768px) {
+    .list-header {
+        flex-direction: column; /* Empilha título e busca */
+        align-items: stretch; /* Ocupa largura total */
+    }
+    #page-title { text-align: center; }
+    .professionals-search-bar { min-width: auto; width: 100%; }
+
+    .professional-list-card {
+        flex-direction: column; /* Empilha seções do card */
+        align-items: stretch; /* Ocupa largura */
+        padding: 15px;
+        gap: 15px;
+    }
+    .card-left { text-align: center; }
+    .card-left .pro-list-photo { width: 70px; height: 70px; }
+    .card-center { text-align: center; }
+    .card-right {
+        flex-direction: row; /* Botões lado a lado */
+        justify-content: center;
+    }
+    .card-right .btn { width: 48%; min-width: auto; }
+}
+
+
+/* =================================================================== */
+/* ESTILOS PARA O PERFIL PÚBLICO (perfil-profissional.html) */
+/* =================================================================== */
+
+.profile-main-public {
+    background-color: #f4f7f6; /* Fundo levemente cinza */
+    padding-bottom: 40px;
+}
+
+/* --- Cabeçalho (Capa, Card Flutuante) --- */
+.profile-public-header {
+    margin-bottom: 30px;
+}
+.profile-cover-photo {
+    height: 250px;
+    background: #e0e0e0; /* Cor placeholder */
+}
+.profile-cover-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+/* Card flutuante */
+.profile-header-card {
+    display: flex;
+    flex-wrap: wrap; /* Responsivo */
+    gap: 30px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 3px 30px rgba(0,0,0,0.1);
+    padding: 20px;
+    margin-top: -90px; /* Puxa o card para cima da capa */
+    position: relative; /* Garante que fique por cima */
+    align-items: center;
+}
+.profile-pic-large {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    border: 5px solid #fff;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    object-fit: cover;
+}
+.profile-info {
+    flex: 1;
+}
+.profile-info h1 {
+    margin-top: 0;
+    margin-bottom: 5px;
+}
+.profile-info p {
+    margin: 5px 0;
+    font-size: 16px;
+    color: #555;
+}
+.profile-rating-header {
+    font-size: 16px;
+    font-weight: 500;
+    color: #f0ad4e; /* Estrela */
+    margin-top: 10px;
+}
+.profile-rating-header span {
+    color: #777;
+    margin-left: 5px;
+}
+.profile-actions-header {
+    display: flex;
+    gap: 10px;
+}
+.profile-actions-header .btn {
+    padding: 12px 20px;
+    font-size: 16px;
+}
+
+/* --- Conteúdo (Abas) --- */
+.profile-content {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    padding: 20px;
+}
+/* Navegação das abas */
+.profile-tabs {
+    display: flex;
+    border-bottom: 2px solid #eee;
+    margin-bottom: 20px;
+}
+.tab-link {
+    padding: 15px 25px;
+    font-size: 18px;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    background: none;
+    color: #777;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px; /* Alinha com a borda principal */
+}
+.tab-link:hover {
+    color: #333;
+}
+.tab-link.active {
+    color: #60a0a2;
+    border-bottom-color: #60a0a2;
+}
+/* Conteúdo das abas */
+.tab-content {
+    display: none; /* Esconde por padrão */
+}
+.tab-content.active {
+    display: block; /* Mostra a aba ativa */
+}
+/* Grid da aba "Sobre" */
+.profile-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 colunas */
+    gap: 20px;
+    margin-top: 20px;
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+}
+.detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.detail-item strong {
+    color: #333;
+    font-weight: 500;
+}
+.detail-item strong i {
+    color: #60a0a2;
+    width: 20px;
+    margin-right: 5px;
+}
+.detail-item span, .detail-item p, .detail-item ul {
+    color: #555;
+    margin-left: 25px;
+}
+.detail-item ul {
+    list-style: disc;
+    padding-left: 20px;
+    margin-top: 5px;
+}
+/* Placeholder para "Portfólio" e "Avaliações" */
+.portfolio-grid, .avaliacoes-list {
+    color: #777;
+    font-style: italic;
+}
+
+/* --- Estilos para Botão de Favorito --- */
+.btn-icon {
+    padding: 12px 15px;
+    font-size: 18px;
+    background-color: #f0f0f0;
+    color: #555;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.btn-icon:hover {
+    background-color: #e0e0e0;
+}
+/* Estilo do botão ATIVO (favoritado) */
+.btn-icon.active {
+    background-color: #f8d7da; /* Vermelho claro */
+    color: #dc3545; /* Vermelho escuro */
+    border-color: #dc3545;
+}
+/* Muda o ícone quando está ativo */
+.btn-icon.active .fa-heart {
+    font-family: "Font Awesome 6 Free"; /* Garante que é o Font Awesome */
+    font-weight: 900; /* 900 = Solid (cheio) */
+}
+
+
+
+/* =================================================================== */
+/* ESTILOS PARA O MODAL DE ORÇAMENTO * - pop-up do solicitar orçamento / 
+/* =================================================================== */
+.modal-backdrop {
+    position: fixed; /* Cobre a tela inteira */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6); /* Fundo escuro semi-transparente */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000; /* Fica na frente de tudo */
+}
+.modal-content {
+    background: #fff;
+    padding: 25px;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 500px; /* Largura máxima */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+.modal-header h2 {
+    margin: 0;
+}
+.modal-close {
+    background: none;
+    border: none;
+    font-size: 28px;
+    font-weight: bold;
+    color: #aaa;
+    cursor: pointer;
+}
+.modal-close:hover {
+    color: #333;
+}
+
+/* Ajusta o conteúdo do modal */
+.modal-content {
+    padding: 0; /* Remove o padding antigo */
+    overflow: hidden; /* Garante que o header arredondado funcione */
+}
+
+/* Cabeçalho do Modal */
+.modal-header {
+    background: #f9f9f9; /* Um fundo leve */
+    padding: 20px 25px;
+    border-bottom: 1px solid #eee;
+}
+.modal-header h2 {
+    margin: 0;
+    font-size: 22px;
+}
+
+/* Formulário (onde a mágica acontece) */
+#form-orcamento {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Espaço entre os elementos */
+}
+
+#form-orcamento p {
+    font-size: 16px;
+    color: #333;
+    margin: 0 0 10px 0;
+}
+#form-orcamento p strong {
+    color: #60a0a2; 
+}
+
+/* Reutiliza o estilo .form-group que você já tem! */
+#form-orcamento .form-group {
+    width: 100%;
+}
+#form-orcamento .form-group label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+/* Estiliza os inputs (textarea e data) */
+#form-orcamento textarea,
+#form-orcamento input[type="date"] {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+    font-family: 'Roboto', sans-serif; /* Garante a mesma fonte */
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    box-sizing: border-box; /* Importante para o padding não quebrar */
+}
+#form-orcamento textarea {
+    resize: vertical; /* Permite que o usuário aumente a altura */
+    min-height: 100px;
+}
+
+/* Mensagem de Erro (reutiliza a classe .error) */
+#modal-error-message.error {
+    display: block; /* Garante que ela apareça */
+    padding: 12px;
+    margin: 0;
+}
+
+/* Botão de Enviar */
+#modal-submit-btn {
+    width: 100%;
+    padding: 15px;
+    font-size: 16px;
+    font-weight: bold;
+    color: #fff;
+    background-color: #60a0a2; 
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+#modal-submit-btn:hover {
+    background-color: #60a0a2; 
+}
+#modal-submit-btn:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+
+
+
+/* =================================================================== */
+/* ESTILOS PARA O DASHBOARD DO PRESTADOR */
+/* =================================================================== */
+
+.provider-dashboard-page {
+    background-color: #f4f7f6; /* Fundo cinza claro */
+}
+
+/* Layout principal (Sidebar + Main) */
+.provider-layout-container {
+    display: flex;
+    max-width: 1400px;
+    margin: 20px auto;
+    gap: 20px;
+}
+
+/* Sidebar (Menu da Esquerda) */
+.provider-sidebar {
+    flex: 0 0 250px; /* Largura fixa */
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    padding: 15px;
+    align-self: flex-start; /* Não estica */
+}
+.provider-sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.provider-sidebar nav a {
+    display: block;
+    padding: 15px 20px;
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+    font-size: 16px;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+.provider-sidebar nav a i {
+    width: 20px;
+    margin-right: 15px;
+    color: #555;
+}
+.provider-sidebar nav a:hover {
+    background-color: #f0f0f0;
+}
+.provider-sidebar nav a.active {
+    background-color: #60a0a2; 
+    color: white;
+}
+.provider-sidebar nav a.active i {
+    color: white;
+}
+
+/* Conteúdo Principal (Direita) */
+.provider-main-content {
+    flex: 1; /* Ocupa o resto do espaço */
+}
+.provider-main-content h1 {
+    margin-top: 0;
+}
+
+/* Grid dos Widgets */
+.widgets-grid-container {
+    display: grid;
+    /* 2 colunas, a de notificações é maior */
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto; /* 2 linhas */
+    gap: 20px;
+}
+.widget-card {
+    background: #fff;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+.widget-card h4 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+/* Widget de Ganhos */
+.widget-ganhos p {
+    font-size: 32px;
+    font-weight: 700;
+    color: #28a745; /* Verde */
+    margin: 0;
+}
+.widget-ganhos span {
+    font-size: 14px;
+    color: #28a745;
+}
+
+/* Widget de Notificações */
+.widget-notificacoes {
+    grid-row: span 2; /* Ocupa 2 linhas de altura */
+}
+.widget-notificacoes ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.widget-notificacoes li {
+    padding: 15px 0;
+    border-bottom: 1px solid #f0f0f0;
+    color: #555;
+}
+.widget-notificacoes li:last-child {
+    border: none;
+}
+.widget-notificacoes li strong {
+    color: #002245; /* cor notificação do prestador */
+}
+
+/* Widget de Agendamentos */
+.widget-agendamentos ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    color: #555;
+}
+
+/* Widget de Estatísticas */
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 16px;
+    padding: 10px 0;
+}
+.stat-item strong {
+    font-weight: 700;
+    color: #333;
+}
+.stat-item strong .fa-star {
+    color: #f0ad4e; /* Estrela */
+}
+/* Botão "Ver Todos" dentro de um widget */
+.widget-view-all-btn {
+    display: block;
+    margin-top: 15px; /* Espaço da lista para o botão */
+    padding-top: 15px;
+    border-top: 1px solid #eee; /* Linha separadora */
+    text-align: center;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 15px;
+    color: #30bcc1; 
+    transition: color 0.2s ease;
+}
+.widget-view-all-btn:hover {
+    color: #385b5c; 
+}
+.widget-view-all-btn i {
+    margin-left: 5px;
+    font-size: 13px;
+}

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NarLays Help - Painel Cliente</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="dashboard-page">
+
+    <header class="header-logged-in">
+        <div class="container">
+            <a href="dashboard-cliente.html" class="logo-simple"><i class="fas fa-check-circle"></i> NarLays Help.</a>
+            <div class="header-search">
+                <input type="text" placeholder="Buscar serviços ou profissionais..."><button><i class="fas fa-search"></i></button>
+            </div>
+            <nav class="header-nav">
+                <a href="#" title="Notificações"><i class="fas fa-bell"></i></a>
+                <a href="#" title="Favoritos"><i class="fas fa-heart"></i></a>
+
+                <div class="profile-menu-container"> <button type="button" class="nav-profile" id="profile-menu-trigger" title="Meu Perfil">
+                        <img src="placeholder-avatar.png" alt="Avatar" class="profile-avatar-small" id="header-avatar-trigger">
+                        <span>Meu Perfil</span>
+                        <i class="fas fa-chevron-down profile-menu-arrow"></i> </button>
+
+                    <div class="profile-dropdown-menu" id="profile-menu-dropdown">
+                        <ul>
+                            <li><a href="#"><i class="fas fa-comments"></i> Chat</a></li>
+                            <li><a href="minha-conta-cliente.html"><i class="fas fa-user-cog"></i> Minha Conta</a></li>
+                            <li><a href="#"><i class="fas fa-star"></i> Avaliar Serviços</a></li>
+                            <li><a href="servicos.html"><i class="fas fa-wrench"></i> Serviços</a></li>
+                            <li><a href="#"><i class="fas fa-headset"></i> Ajuda / Suporte</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <button id="logout-button" title="Sair" class="nav-logout"><i class="fas fa-sign-out-alt"></i> Sair</button>
+                
+            </nav>
+        </div>
+    </header>
+
+    <main class="dashboard-main">
+        <section class="welcome-section">
+            <div class="container">
+                <h1>Olá, <span id="user-name-placeholder">Carregando...</span>!</h1>
+                <p>O que vamos resolver hoje?</p>
+            </div>
+        </section>
+
+        <div class="container">
+            <section class="quick-categories">
+                <a href="#" class="category-card"><i class="fas fa-hammer"></i><span>Montador</span></a>
+                <a href="#" class="category-card"><i class="fas fa-wrench"></i><span>Mecânico</span></a>
+                <a href="#" class="category-card"><i class="fas fa-bolt"></i><span>Eletricista</span></a>
+                <a href="#" class="category-card"><i class="fas fa-leaf"></i><span>Jardineiro</span></a>
+                </section>
+
+            <section class="featured-professionals">
+                <h2>Profissionais em Destaque</h2>
+                <div class="professionals-grid">
+                     <div class="professional-card" data-professional-id="101">
+                        <img src="placeholder-avatar.png" alt="Foto João Souza" class="professional-photo">
+                        <i class="far fa-heart favorite-icon" title="Adicionar aos Favoritos"></i>
+                        <h3>João Souza</h3>
+                        <p class="professional-category">Montador</p>
+                        <p class="professional-price">À partir de R$ 100,00</p>
+                        <div class="professional-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <div class="professional-actions">
+                            <button class="btn btn-secondary btn-view-profile">Ver Perfil</button>
+                            <button class="btn btn-primary btn-request-quote">Solicitar Orçamento</button>
+                        </div>
+                    </div>
+                    <div class="professional-card" data-professional-id="102">
+                        <img src="placeholder-avatar.png" alt="Foto Maria José" class="professional-photo">
+                        <i class="fas fa-heart favorite-icon" title="Remover dos Favoritos"></i>
+                        <h3>Maria José</h3>
+                        <p class="professional-category">Jardineira</p>
+                        <p class="professional-price">À partir de R$ 80,00</p>
+                        <div class="professional-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                        </div>
+                        <div class="professional-actions">
+                            <button class="btn btn-secondary btn-view-profile">Ver Perfil</button>
+                            <button class="btn btn-primary btn-request-quote">Solicitar Orçamento</button>
+                        </div>
+                    </div>
+                    <div class="professional-card" data-professional-id="103">
+                        <img src="placeholder-avatar.png" alt="Foto Marcos Luz" class="professional-photo">
+                        <i class="far fa-heart favorite-icon" title="Adicionar aos Favoritos"></i>
+                        <h3>Marcos Luz</h3>
+                        <p class="professional-category">Mecânico</p>
+                        <p class="professional-price">À partir de R$ 150,00</p>
+                        <div class="professional-rating">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <div class="professional-actions">
+                            <button class="btn btn-secondary btn-view-profile">Ver Perfil</button>
+                            <button class="btn btn-primary btn-request-quote">Solicitar Orçamento</button>
+                        </div>
+                    </div>
+                    </div>
+            </section>
+
+            <section class="last-services-summary">
+                <h2>Seus últimos serviços</h2>
+                <div class="service-status-card">
+                    <ul>
+                        <li><i class="fas fa-clipboard-list"></i> Orçamento solicitado <span class="status-count" id="count-solicitado">?</span></li>
+                        <li><i class="fas fa-clock"></i> Agendado <span class="status-count" id="count-agendado">?</span></li>
+                        <li><i class="fas fa-check-square"></i> Finalizado <span class="status-count" id="count-finalizado">?</span></li>
+                        <li><i class="fas fa-times-circle"></i> Cancelado <span class="status-count" id="count-cancelado">?</span></li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="about-us-section dashboard-about" id="sobre-nos">
+                <h2>Sobre Nós</h2>
+                <p>Somos uma plataforma online...</p>
+                <p>Nosso objetivo é facilitar...</p>
+                <p>Estamos comprometidos...</p>
+                 <p class="signature">NarLays Help.</p>
+            </section>
+
+        </div> </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-contact">
+                <h3>Fale com a gente! Nossa equipe está pronta para ajudar você a encontrar o profissional ideal.</h3>
+                <ul>
+                    <li><i class="fas fa-envelope"></i> E-mail: narabalena@gmail.com</li>
+                    <li><i class="fas fa-phone"></i> Telefone: (45) 9 9986-8412</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Cascavel/PR</li>
+                    <li><i class="fas fa-clock"></i> Horário de atendimento: Seg a Sex - 8h às 18h</li>
+                </ul>
+            </div>
+            <div class="footer-social">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="dashboard-cliente.js"></script>
+    </body>
+</html>

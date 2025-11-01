@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Prestador - NarLays Help</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="provider-dashboard-page"> <header class="header-logged-in">
+        <div class="container">
+            <a href="dashboard-prestador.html" class="logo-simple"><i class="fas fa-check-circle"></i> NarLays Help.</a>
+            <nav class="header-nav">
+                <a href="#" title="Notificações"><i class="fas fa-bell"></i></a>
+                <div class="profile-menu-container"> 
+                    <button type="button" class="nav-profile" id="profile-menu-trigger" title="Meu Perfil">
+                        <img src="placeholder-avatar.png" alt="Avatar" class="profile-avatar-small" id="header-avatar-trigger">
+                        <span id="header-user-name">Carregando...</span>
+                        <i class="fas fa-chevron-down profile-menu-arrow"></i> 
+                    </button>
+                    <div class="profile-dropdown-menu" id="profile-dropdown-menu">
+                        <ul>
+                            <li><a href="#"><i class="fas fa-comments"></i> Chat</a></li>
+                            <li><a href="minha-conta-prestador.html"><i class="fas fa-user-cog"></i> Minha Conta</a></li>
+                            <li><a href="#"><i class="fas fa-headset"></i> Ajuda / Suporte</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <button id="logout-button" title="Sair" class="nav-logout"><i class="fas fa-sign-out-alt"></i> Sair</button>
+            </nav>
+        </div>
+    </header>
+
+    <div class="provider-layout-container">
+        <aside class="provider-sidebar">
+            <nav>
+                <a href="dashboard-prestador.html" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                <a href="#"><i class="fas fa-calendar-alt"></i> Agenda</a>
+                <a href="#"><i class="fas fa-comments"></i> Chat</a>
+                <a href="#"><i class="fas fa-star"></i> Suas Avaliações</a>
+                <a href="#"><i class="fas fa-dollar-sign"></i> Financeiro</a>
+                <a href="#"><i class="fas fa-chart-line"></i> Relatórios</a>
+            </nav>
+        </aside>
+
+        <main class="provider-main-content">
+            <h1 id="welcome-message-prestador">Olá, Carregando...</h1>
+            
+            <div class="widgets-grid-container">
+                
+                <div class="widget-card widget-ganhos">
+                    <h4>Ganhos do Mês</h4>
+                    <p id="widget-ganhos-valor">R$ 0,00</p>
+                    <span><i class="fas fa-arrow-up"></i> 0% vs. mês anterior</span>
+                </div>
+
+                <div class="widget-card widget-notificacoes">
+                    <h4>Notificações Recentes</h4>
+                        <ul id="widget-notificacoes-lista">
+                            <li>Carregando...</li>
+                        </ul>
+
+                    <a href="notificacoes-prestador.html" class="widget-view-all-btn">
+                         Ver Todas as Notificações <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="widget-card widget-agendamentos">
+                    <h4>Próximos Agendamentos</h4>
+                    <ul id="widget-agendamentos-lista">
+                        <li>Nenhum agendamento futuro.</li>
+                    </ul>
+                </div>
+
+                <div class="widget-card widget-stats">
+                    <h4>Estatísticas Rápidas</h4>
+                    <div class="stat-item">
+                        <span>Avaliação Média:</span>
+                        <strong id="widget-stats-avaliacao">0.0 <i class="fas fa-star"></i></strong>
+                    </div>
+                    <div class="stat-item">
+                        <span>Serviços Concluídos:</span>
+                        <strong id="widget-stats-concluidos">0</strong>
+                    </div>
+                </div>
+                
+            </div>
+        </main>
+    </div>
+
+    <script src="dashboard-prestador.js"></script>
+</body>
+</html>

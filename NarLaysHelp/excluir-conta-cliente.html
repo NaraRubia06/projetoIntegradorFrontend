@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excluir Conta - NarLays Help</title>
+    <link rel="stylesheet" href="style.css"> </head>
+<body class="profile-page"> <header class="header-logged-in">
+        </header>
+
+    <main class="profile-main">
+        <div class="container">
+            <div class="profile-card" style="max-width: 600px; margin: 40px auto; border: 1px solid #dc3545;">
+                <div class="profile-card-header" style="background-color: #f8d7da;">
+                    <h3 style="color: #721c24;"><i class="fas fa-exclamation-triangle"></i> Tem certeza que deseja excluir sua conta?</h3>
+                </div>
+                <div class="profile-card-body">
+                    <p>Esta ação é <strong>permanente e irreversível</strong>.</p>
+                    <p>Todos os seus dados, histórico de serviços e informações de perfil serão apagados para sempre.</p>
+                    
+                    <form id="form-excluir-conta">
+                        <div class="form-group">
+                            <label for="senha">Para confirmar, digite sua senha:</label>
+                            <input type="password" id="senha" name="senha" required>
+                        </div>
+                        
+                        <div id="error-message" style="color: red; margin-bottom: 15px;"></div>
+
+                        <div class="form-actions" style="display: flex; justify-content: space-between; gap: 15px;">
+                            <a href="minha-conta-cliente.html" class="btn btn-secondary" style="flex: 1;">Cancelar</a>
+                            
+                            <button type="submit" id="btn-confirmar-exclusao" class="btn btn-danger" style="flex: 1;">Sim, excluir minha conta</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="excluir-conta-cliente.js"></script>
+</body>
+</html>

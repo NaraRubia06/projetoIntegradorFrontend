@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NarLays Help - Painel Cliente</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body class="profile-page"> 
+    
+    <header class="header-logged-in">
+        <div class="container">
+            <a href="dashboard-cliente.html" class="logo-simple"><i class="fas fa-check-circle"></i> NarLays Help.</a>
+            <div class="header-search">
+                <input type="text" placeholder="Buscar serviços ou profissionais..."><button><i class="fas fa-search"></i></button>
+            </div>
+            <nav class="header-nav">
+                <a href="#" title="Notificações"><i class="fas fa-bell"></i></a>
+                <a href="#" title="Favoritos"><i class="fas fa-heart"></i></a>
+
+                <div class="profile-menu-container"> <button type="button" class="nav-profile" id="profile-menu-trigger" title="Meu Perfil">
+                        <img src="placeholder-avatar.png" alt="Avatar" class="profile-avatar-small" id="header-avatar-trigger">
+                        <span>Meu Perfil</span>
+                        <i class="fas fa-chevron-down profile-menu-arrow"></i> </button>
+
+                    <div class="profile-dropdown-menu" id="profile-menu-dropdown">
+                        <ul>
+                            <li><a href="#"><i class="fas fa-comments"></i> Chat</a></li>
+                            <li><a href="minha-conta-cliente.html"><i class="fas fa-user-cog"></i> Minha Conta</a></li>
+                            <li><a href="#"><i class="fas fa-star"></i> Avaliar Serviços</a></li>
+                            <li><a href="servicos.html"><i class="fas fa-wrench"></i> Serviços</a></li>
+                            <li><a href="#"><i class="fas fa-headset"></i> Ajuda / Suporte</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <button id="logout-button" title="Sair" class="nav-logout"><i class="fas fa-sign-out-alt"></i> Sair</button>
+                
+            </nav>
+        </div>
+    </header>
+
+    <main class="profile-main">
+        <div class="container">
+
+            <section class="profile-header-section">
+                <div class="profile-header-avatar">
+                    <img src="placeholder-avatar.png" alt="Avatar Grande" id="profile-avatar-large">
+                    </div>
+                <div class="profile-header-info">
+                    <h1 id="profile-name">Carregando...</h1>
+                    <p id="profile-email">...</p>
+                    <p id="profile-phone">...</p>
+                    </div>
+                <div class="profile-header-actions">
+                    <button class="btn btn-secondary btn-change-password"><i class="fas fa-key"></i> Alterar Senha</button>
+                    <button class="btn btn-danger btn-delete-account"><i class="fas fa-trash-alt"></i> Excluir Conta</button>
+                    <button class="btn btn-chat btn-chat-account"><i class="fa-regular fa-comments"></i> Chat </button>
+                </div>
+            </section>
+
+            <section class="profile-details-section">
+                <h2>Seus dados</h2>
+                <div class="profile-cards-grid">
+
+                    <div class="profile-card">
+                        <div class="profile-card-header">
+                            <h3><i class="fas fa-user-circle"></i> Dados Pessoais</h3>
+                            <button class="btn btn-edit btn-edit-personal" title="Editar Dados Pessoais"><i class="fas fa-pencil-alt"></i> Editar</button>
+                        </div>
+                        <div class="profile-card-body">
+                            <p><strong>Nome Completo:</strong> <span id="personal-nome">...</span></p>
+                            <p><strong>E-mail:</strong> <span id="personal-email">...</span></p>
+                            <p><strong>Telefone:</strong> <span id="personal-telefone">...</span></p>
+                            <p><strong>CPF:</strong> <span id="personal-cpf">...</span></p>
+                            <p><strong>Data de Nascimento:</strong> <span id="personal-nascimento">...</span></p>
+                        </div>
+                        
+                        <form id="form-edit-personal" class="profile-edit-form" style="display: none;">
+    <h4>Editar Dados Pessoais</h4>
+    <div class="form-group">
+        <label for="edit-nome">Nome Completo:</label>
+        <input type="text" id="edit-nome" name="nomeCompleto">
+    </div>
+    <div class="form-group">
+        <label for="edit-telefone">Telefone:</label>
+        <input type="text" id="edit-telefone" name="telefone">
+    </div>
+    <div class="form-group">
+        <label for="edit-nascimento">Data de Nascimento:</label>
+        <input type="date" id="edit-nascimento" name="dataNascimento">
+    </div>
+    
+    <div class="form-group">
+        <label for="edit-senha">Nova Senha:</label>
+        <input type="password" id="edit-senha" name="senha" placeholder="Deixe em branco caso não queira alterar">
+    </div>
+    
+    <div class="form-actions">
+        <button type="button" class="btn btn-secondary btn-cancel-edit-personal">Cancelar</button>
+        <button type="submit" class="btn btn-primary btn-save-personal">Salvar</button>
+    </div>
+    <div class="edit-message" id="personal-edit-message"></div>
+</form>
+                    </div>
+
+                    <div class="profile-card">
+                        <div class="profile-card-header">
+                            <h3><i class="fas fa-map-marker-alt"></i> Endereço</h3>
+                            <button class="btn btn-edit btn-edit-address" title="Editar Endereço"><i class="fas fa-pencil-alt"></i> Editar</button>
+                        </div>
+                        <div class="profile-card-body">
+                            <p><strong>CEP:</strong> <span id="address-cep">...</span></p>
+                            <p><strong>Endereço:</strong> <span id="address-rua">...</span></p>
+                            <p><strong>Número:</strong> <span id="address-numero">...</span></p>
+                            <p><strong>Complemento:</strong> <span id="address-complemento">...</span></p>
+                            <p><strong>Bairro:</strong> <span id="address-bairro">...</span></p>
+                            <p><strong>Cidade:</strong> <span id="address-cidade">...</span></p>
+                            <p><strong>Estado:</strong> <span id="address-estado">...</span></p>
+                        </div>
+                         <form id="form-edit-address" class="profile-edit-form" style="display: none;">
+                             <h4>Editar Endereço</h4>
+                             <div class="form-group">
+                                 <label for="edit-cep">CEP:</label>
+                                 <input type="text" id="edit-cep" name="cep">
+                             </div>
+                             <div class="form-group">
+                                 <label for="edit-enderecoRua">Endereço (Rua):</label>
+                                 <input type="text" id="edit-enderecoRua" name="enderecoRua">
+                             </div>
+                             <div class="form-group">
+                                 <label for="edit-numero">Número:</label>
+                                 <input type="text" id="edit-numero" name="numero">
+                             </div>
+                             <div class="form-group">
+                                 <label for="edit-complemento">Complemento:</label>
+                                 <input type="text" id="edit-complemento" name="complemento">
+                             </div>
+                             <div class="form-group">
+                                 <label for="edit-bairro">Bairro:</label>
+                                 <input type="text" id="edit-bairro" name="bairro">
+                             </div>
+                              <div class="form-group">
+                                 <label for="edit-cidade">Cidade:</label>
+                                 <input type="text" id="edit-cidade" name="cidade">
+                             </div>
+                              <div class="form-group">
+                                 <label for="edit-estado">Estado:</label>
+                                 <input type="text" id="edit-estado" name="estado">
+                             </div>
+                             <div class="form-actions">
+                                 <button type="button" class="btn btn-secondary btn-cancel-edit-address">Cancelar</button>
+                                 <button type="submit" class="btn btn-primary btn-save-address">Salvar</button>
+                             </div>
+                              <div class="edit-message" id="address-edit-message"></div>
+                        </form>
+                    </div>
+
+                </div> </section>
+
+            <section class="profile-details-section placeholder-section">
+                 <h2><i class="fas fa-credit-card"></i> Informações de Pagamento</h2>
+                 <p>(Em breve)</p>
+            </section>
+            <section class="profile-details-section placeholder-section">
+                 <h2><i class="fas fa-history"></i> Histórico de Serviços</h2>
+                 <p>(Em breve)</p>
+            </section>
+
+        </div> </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-contact">
+                <h3>Fale com a gente! Nossa equipe está pronta para ajudar você a encontrar o profissional ideal.</h3>
+                <ul>
+                    <li><i class="fas fa-envelope"></i> E-mail: narabalena@gmail.com</li>
+                    <li><i class="fas fa-phone"></i> Telefone: (45) 9 9986-8412</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Cascavel/PR</li>
+                    <li><i class="fas fa-clock"></i> Horário de atendimento: Seg a Sex - 8h às 18h</li>
+                </ul>
+            </div>
+            <div class="footer-social">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+
+    <script src="minha-conta-cliente.js"></script>
+    </body>
+</html>

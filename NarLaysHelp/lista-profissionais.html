@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NarLays Help - Painel Cliente</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+
+<body class="professionals-list-page"> 
+    
+    <header class="header-logged-in">
+        <div class="container">
+            <a href="dashboard-cliente.html" class="logo-simple"><i class="fas fa-check-circle"></i> NarLays Help.</a>
+            <div class="header-search">
+                <input type="text" placeholder="Buscar serviços ou profissionais..."><button><i class="fas fa-search"></i></button>
+            </div>
+            <nav class="header-nav">
+                <a href="#" title="Notificações"><i class="fas fa-bell"></i></a>
+                <a href="#" title="Favoritos"><i class="fas fa-heart"></i></a>
+
+                <div class="profile-menu-container"> <button type="button" class="nav-profile" id="profile-menu-trigger" title="Meu Perfil">
+                        <img src="placeholder-avatar.png" alt="Avatar" class="profile-avatar-small" id="header-avatar-trigger">
+                        <span>Meu Perfil</span>
+                        <i class="fas fa-chevron-down profile-menu-arrow"></i> </button>
+
+                    <div class="profile-dropdown-menu" id="profile-menu-dropdown">
+                        <ul>
+                            <li><a href="#"><i class="fas fa-comments"></i> Chat</a></li>
+                            <li><a href="minha-conta-cliente.html"><i class="fas fa-user-cog"></i> Minha Conta</a></li>
+                            <li><a href="#"><i class="fas fa-star"></i> Avaliar Serviços</a></li>
+                            <li><a href="servicos.html"><i class="fas fa-wrench"></i> Serviços</a></li>
+                            <li><a href="#"><i class="fas fa-headset"></i> Ajuda / Suporte</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <button id="logout-button" title="Sair" class="nav-logout"><i class="fas fa-sign-out-alt"></i> Sair</button>
+                
+            </nav>
+        </div>
+    </header>
+
+
+    <main class="professionals-list-main">
+        <div class="container">
+
+            <div class="category-filter-header">
+                 <span class="category-tag" id="category-tag-display">PROFISSIONAL - CARREGANDO...</span>
+            </div>
+
+            <div class="list-header">
+                <h1 id="page-title">CARREGANDO... DISPONÍVEIS</h1>
+                <div class="professionals-search-bar">
+                    <input type="text" id="professional-search-input" placeholder="Buscar profissional pelo nome...">
+                    <button id="professional-search-button"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+
+            <div class="professionals-results-grid" id="professionals-results-grid">
+                <p class="loading-placeholder">Buscando profissionais...</p>
+                </div>
+
+             </div> 
+    </main>
+
+    <div id="modal-orcamento" class="modal-backdrop" style="display: none;">
+        <div class="modal-content">
+            
+            <div class="modal-header">
+                <h2>Solicitar Orçamento</h2>
+                <button id="modal-close-btn" class="modal-close">&times;</button>
+            </div>
+            
+            <form id="form-orcamento">
+                <p>Você está solicitando um orçamento para <strong id="modal-nome-prestador">...</strong></p>
+                
+                <div class="form-group">
+                    <label for="modal-descricao">Descreva o que você precisa: *</label>
+                    <textarea id="modal-descricao" rows="5" placeholder="Ex: Preciso montar um guarda-roupa de 6 portas e um painel de TV." required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="modal-data">Data sugerida (opcional):</label>
+                    <input type="date" id="modal-data">
+                </div>
+
+                <div id="modal-error-message" class="edit-message error" style="display: none;"></div>
+                
+                <button type="submit" id="modal-submit-btn" class="btn btn-primary" style="width: 100%;">Enviar Solicitação</button>
+            </form>
+
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-contact">
+                <h3>Fale com a gente! Nossa equipe está pronta para ajudar você a encontrar o profissional ideal.</h3>
+                <ul>
+                    <li><i class="fas fa-envelope"></i> E-mail: narabalena@gmail.com</li>
+                    <li><i class="fas fa-phone"></i> Telefone: (45) 9 9986-8412</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Cascavel/PR</li>
+                    <li><i class="fas fa-clock"></i> Horário de atendimento: Seg a Sex - 8h às 18h</li>
+                </ul>
+            </div>
+            <div class="footer-social">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="lista-profissionais.js"></script> </body>
+</html>
